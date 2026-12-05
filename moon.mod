@@ -1,6 +1,6 @@
 name = "moonbitstack/moonctl"
 
-version = "0.13.2"
+version = "0.13.3"
 
 readme = "README.md"
 
@@ -51,12 +51,12 @@ keywords = [
 description = "Project and code generator for MoonBit services."
 
 import {
-  "moonbitlang/async@0.22.5",
-  "moonbitstack/moonjson@0.5.1",
-  "moonbitstack/moonyaml@0.2.1",
-  "moonbitstack/moondb@0.3.1",
-  "moonbitstack/moonsqlite@0.4.1",
-  "moonbitstack/moonpostgres@0.7.1",
+  "moonbitlang/async@0.22.11",
+  "moonbitstack/moonjson@0.5.2",
+  "moonbitstack/moonyaml@0.2.2",
+  "moonbitstack/moondb@0.3.2",
+  "moonbitstack/moonsqlite@0.4.2",
+  "moonbitstack/moonpostgres@0.7.2",
 }
 
 source = "src"

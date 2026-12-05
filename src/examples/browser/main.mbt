@@ -59,6 +59,7 @@ fn built(spec : @api.Spec, code : String, openapi : String) -> String {
 /// Compile one `.api` spec: `ok: true` with the generated service, the three-version
 /// OpenAPI document and the findings, or `ok: false` with the line the parser
 /// stopped on.
+#export_name("compile")
 pub fn compile(spec : String) -> String {
   let parsed : Result[@api.Spec, @api.Refused] = Ok(@moonctl.parse(spec)) catch {
     e => Err(e)

@@ -3,7 +3,6 @@
 // its input and write its output.
 import {
   "moonbitstack/moonctl",
-  "moonbitlang/async",
   "moonbitlang/async/stdio",
   "moonbitstack/moonjson/json",
 }
