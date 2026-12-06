@@ -173,7 +173,11 @@ pub fn generate_tree(
   }
   // The test's imports do not depend on the spec, so a regeneration never leaves
   // the seeded test without them.
-  let tests = pkg_file([("moonbitstack/moonasgi/testing", ""), (config_pkg, "")])
+  let tests = pkg_file([
+    ("moonbitstack/moonasgi/testing", ""),
+    ("moonbitlang/async", ""),
+    (config_pkg, ""),
+  ])
   out.push({
     path: at(dir, "internal/handler/moon.pkg"),
     content: pkg_file(routes_imports) +

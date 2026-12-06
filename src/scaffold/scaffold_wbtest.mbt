@@ -127,7 +127,7 @@ test "scaffold_api is the layered tree with a spec, a README and a ping test" {
   let m = file_at(files, "greet/moon.mod")
   for
     dep in [
-      "moonbitstack/moonapi", "moonbitstack/moonasgi", "moonbitstack/mooncat",
+      "moonbitstack/moonapi", "moonbitstack/moonasgi", "moonbitstack/mooncat", "moonbitlang/async",
     ] {
     assert_eq(contains(m, pinned(dep)), true, msg=dep)
   }

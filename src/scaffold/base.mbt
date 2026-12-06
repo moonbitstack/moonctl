@@ -20,6 +20,7 @@ fn base_tree(
   let config_pkg = module_ + "/internal/config"
   let svc_pkg = module_ + "/internal/svc"
   let mod_deps = deps.copy()
+  mod_deps.push("moonbitlang/async")
   let main_imports = imports.copy()
   main_imports.push((config_pkg, ""))
   if context {

@@ -161,9 +161,15 @@ pub fn generate_mcp_tree(
       f
     }
   })
+  let tests = pkg_file([("moonbitlang/async", "")]).replace(
+    old="}\n",
+    new="} for \"test\"\n",
+  )
   out.push({
     path: at(dir, "internal/tools/moon.pkg"),
     content: pkg_file([mcp]) +
+    "\n" +
+    tests +
     "\ndev_build(rule: \"mcp\", input: \"tools.mbt\", output: \"tools.g.mbt\")\n\nformatter(ignore: [ \"tools.g.mbt\" ])\n",
     regen: Once,
   })
