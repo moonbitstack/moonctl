@@ -100,7 +100,7 @@ test "upgrade moves the pins it was asked to move" {
     #|name = "example/app"
     #|
     #|import {
-    #|  "moonbitlang/async@0.22.5",
+    #|  "moonbitlang/async@0.22.11",
     #|  "moonbitstack/moondb@0.2.0",
     #|  "moonbitstack/moonjson@0.4.0",
     #|}
@@ -118,7 +118,7 @@ test "upgrade moves the pins it was asked to move" {
   assert_eq(has(changes[0], "0.2.0 → 0.3.4"), true)
   assert_eq(has(changes[1], "not pinned"), true)
   // the rest of the file survives
-  assert_eq(has(text, "\"moonbitlang/async@0.22.5\""), true)
+  assert_eq(has(text, "\"moonbitlang/async@0.22.11\""), true)
 }
 
 ///|

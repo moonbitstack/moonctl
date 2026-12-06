@@ -54,9 +54,9 @@ import {
   "moonbitlang/async@0.22.11",
   "moonbitstack/moonjson@0.5.2",
   "moonbitstack/moonyaml@0.2.2",
-  "moonbitstack/moondb@0.3.2",
-  "moonbitstack/moonsqlite@0.4.2",
-  "moonbitstack/moonpostgres@0.7.2",
+  "moonbitstack/moondb@0.3.3",
+  "moonbitstack/moonsqlite@0.4.3",
+  "moonbitstack/moonpostgres@0.7.3",
 }
 
 source = "src"

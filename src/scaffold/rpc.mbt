@@ -254,7 +254,11 @@ fn rpc_tree(
     mod_,
     st,
     dir,
-    deps=["moonbitstack/moonrpc"],
+    deps=if smoke is Some(_) {
+      ["moonbitstack/moonrpc", "moonbitlang/async"]
+    } else {
+      ["moonbitstack/moonrpc"]
+    },
     imports=[net, (server_pkg, "")],
     main=main_src
       .replace_all(old="%svc", new=mod_)
