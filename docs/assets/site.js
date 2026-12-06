@@ -1,3 +1,4 @@
+try { if (performance.getEntriesByType?.("navigation")?.[0]?.type === "reload") sessionStorage.removeItem("mctl-theme"); } catch {}
 /* moonctl site — the whole of the behaviour: theme, tabs, copy, and the small
  * bits of chrome (sticky header, mobile navigation, table of contents).
  * No framework, no dependency, works from the file system as well as from Pages. */
@@ -26,7 +27,7 @@
 
   var stored = null;
   try {
-    stored = localStorage.getItem("mctl-theme");
+    stored = sessionStorage.getItem("mctl-theme");
   } catch (e) {
     stored = null;
   }
@@ -40,7 +41,7 @@
     var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
     setTheme(next);
     try {
-      localStorage.setItem("mctl-theme", next);
+      sessionStorage.setItem("mctl-theme", next);
     } catch (e) {
       /* a browser with storage switched off still gets the theme for this page */
     }
