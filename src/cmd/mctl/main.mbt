@@ -597,7 +597,9 @@ async fn gen_datasource(dsn : String, out : String) -> Unit {
           t.password,
           t.database,
         )
-        let cols = @reflect.reflect_postgres(conn)
+        let cols = @reflect.reflect_postgres(async fn(sql, params) {
+          conn.query(sql, params)
+        })
         conn.close()
         @moonctl.generate_crud_from_reflection(cols)
       }

@@ -9,9 +9,8 @@
 /// The table name is interpolated into the `PRAGMA` (which cannot bind parameters);
 /// it comes from `sqlite_master`, i.e. the database's own schema, not from user input.
 pub fn reflect_sqlite(
-  db : @sqlite.SqliteDriver,
+  driver : &@moondb.Driver,
 ) -> Array[@moonctl.ReflectedColumn] raise @moondb.DbError {
-  let driver : &@moondb.Driver = db
   let names : Array[String] = []
   for
     row in driver.query(
@@ -48,8 +47,8 @@ pub fn reflect_sqlite(
 /// `model pg datasource`; it runs over `@pg.PgConn`'s async wire protocol, so call it
 /// inside an event loop.
 pub async fn reflect_postgres(
-  conn : @pg.PgConn,
-) -> Array[@moonctl.ReflectedColumn] raise @moondb.DbError {
+  query : async (String, Array[@moondb.Value]) -> Array[@moondb.Row],
+) -> Array[@moonctl.ReflectedColumn] {
   let sql = "SELECT c.table_name, c.column_name, c.data_type, c.is_nullable, " +
     "CASE WHEN pk.column_name IS NOT NULL THEN 'Y' ELSE 'N' END AS is_pk " +
     "FROM information_schema.columns c " +
@@ -63,7 +62,7 @@ pub async fn reflect_postgres(
     "WHERE c.table_schema = 'public' " +
     "ORDER BY c.table_name, c.ordinal_position"
   let cols : Array[@moonctl.ReflectedColumn] = []
-  for row in conn.query(sql, []) {
+  for row in query(sql, []) {
     cols.push({
       table: row.text(0),
       name: row.text(1),

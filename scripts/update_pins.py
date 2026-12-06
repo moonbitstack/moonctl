@@ -12,16 +12,38 @@ import re
 import subprocess
 
 MANIFEST = pathlib.Path(__file__).resolve().parent.parent / "src/scaffold/manifest.mbt"
-# Modules that live in another module's repository, and tag as `<module>-v<version>`.
-HOMES = {"moondb": "moondb", "moonsqlite": "moondb", "moonpostgres": "moondb", "moonmysql": "moondb"}
+# Modules that live in another module's repository, or in a multi-module repo
+# that tags as `<module>-v<version>`.
+HOMES = {
+    "moondb": "moondb",
+    "moonsqlite": "moondb",
+    "moonpostgres": "moondb",
+    "moonmysql": "moondb",
+    "moonasgi": "moonasgi",
+    "moonasgi-mid": "moonasgi",
+    "moonapi": "moonapi",
+    "moonapi-mcp": "moonapi",
+    "moongql": "moongql",
+    "moongql-orm": "moongql",
+    "moongql-mcp": "moongql",
+    "moonlog": "moonlog",
+    "moonsd": "moonsd",
+    "moonredis": "moonsd",
+    "moonconsul": "moonsd",
+    "moonetcd": "moonsd",
+}
 
 
 def newest(module):
     home = HOMES.get(module, module)
-    prefix = f"{module}-v" if module in HOMES else "v"
+    prefixes = [f"{module}-v", "v"]
     out = subprocess.run(["gh", "api", "--paginate", f"repos/moonbitstack/{home}/tags", "-q", ".[].name"],
                          check=True, capture_output=True, text=True).stdout
-    versions = [t[len(prefix):] for t in out.split() if t.startswith(prefix)]
+    versions = []
+    for t in out.split():
+        for prefix in prefixes:
+            if t.startswith(prefix) and re.fullmatch(r"\d+\.\d+\.\d+", t[len(prefix):]):
+                versions.append(t[len(prefix):])
     return max(versions, key=lambda v: [int(x) for x in v.split(".")])
 
 
