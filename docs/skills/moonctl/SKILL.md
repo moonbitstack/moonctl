@@ -134,3 +134,8 @@ assert_eq(rendered is Err(_), true)
   built with; a project that wants a newer release edits its own `moon.mod`.
 - **The binary needs `moon` on `PATH`** to format what it writes. Without it,
   generation still writes every file and says so.
+
+
+## Formal invariants & testing
+
+`moonbitstack/moonctl/laws` verifies scaffold port clamping (`clamp_service_port`), dependency tier ordering (`is_valid_tier_order`), and port allocation monotonicity (`next_port`) with `moon prove src/laws`. Scaffolded projects integrate `@moondi` and `@moontest` out of the box.

@@ -1,0 +1,3 @@
+predicate valid_port(port : Int) {
+  port >= 1024 && port <= 65535
+}

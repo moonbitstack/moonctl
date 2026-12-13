@@ -1,0 +1,17 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonctl/laws"
+
+// Values
+pub fn clamp_service_port(Int32) -> Int32
+
+pub fn is_valid_tier_order(Int32, Int32) -> Bool
+
+pub fn next_port(Int32) -> Int32
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits
