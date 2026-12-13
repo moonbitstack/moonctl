@@ -1,6 +1,6 @@
 name = "moonbitstack/moonctl"
 
-version = "0.14.3"
+version = "0.14.4"
 
 readme = "README.md"
 
@@ -57,6 +57,8 @@ import {
   "moonbitstack/moondb@0.4.0",
   "moonbitstack/moonsqlite@0.4.3",
   "moonbitstack/moonpostgres@0.7.3",
+  "moonbitstack/moondi@0.0.1",
+  "moonbitstack/moontest@0.0.1",
 }
 
 source = "src"

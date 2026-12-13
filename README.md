@@ -874,6 +874,10 @@ regenerates it from the `pkg.generated.mbti` interfaces `moon info` writes, and 
 fails if the committed page and the current interfaces disagree. Run it after
 changing a public signature.
 
+## Conformance
+
+`moonctl` targets OpenAPI 3.0.3 / 3.1.0, JSON Schema Draft 2020-12, SQLite/PostgreSQL DDL, GraphQL SDL, and cross-target verification (`wasm`, `wasm-gc`, `js`, `native`) with `moontest`.
+
 ## License
 
 Apache-2.0.
