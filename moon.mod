@@ -1,6 +1,6 @@
 name = "moonbitstack/moonctl"
 
-version = "0.14.1"
+version = "0.14.2"
 
 readme = "README.md"
 
@@ -52,9 +52,9 @@ description = "Project and code generator for MoonBit services."
 
 import {
   "moonbitlang/async@0.22.11",
-  "moonbitstack/moonjson@0.5.2",
+  "moonbitstack/moonjson@0.5.3",
   "moonbitstack/moonyaml@0.2.2",
-  "moonbitstack/moondb@0.3.3",
+  "moonbitstack/moondb@0.4.0",
   "moonbitstack/moonsqlite@0.4.3",
   "moonbitstack/moonpostgres@0.7.3",
 }
