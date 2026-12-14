@@ -1,6 +1,6 @@
 name = "moonbitstack/moonctl"
 
-version = "0.14.6"
+version = "0.14.7"
 
 readme = "README.md"
 
@@ -54,11 +54,11 @@ import {
   "moonbitlang/async@0.22.11",
   "moonbitstack/moonjson@0.5.3",
   "moonbitstack/moonyaml@0.2.2",
-  "moonbitstack/moondb@0.4.1",
-  "moonbitstack/moonsqlite@0.4.3",
-  "moonbitstack/moonpostgres@0.7.3",
-  "moonbitstack/moondi@0.0.2",
-  "moonbitstack/moontest@0.0.2",
+  "moonbitstack/moondb@0.4.2",
+  "moonbitstack/moonsqlite@0.4.4",
+  "moonbitstack/moonpostgres@0.7.4",
+  "moonbitstack/moondi@0.0.3",
+  "moonbitstack/moontest@0.0.3",
 }
 
 source = "src"
