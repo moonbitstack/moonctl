@@ -1,12 +1,20 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "moonbitstack/moonctl/template"
 
+import {
+  "moonbitstack/moonpug/spec",
+}
+
 // Values
 pub let default_options : TemplateOptions
 
 pub fn parse_option(String) -> TemplateOptions raise Refused
 
 pub fn render(String, Value) -> String raise Refused
+
+pub fn render_source_with_engine(&@spec.TemplateEngine, StringView, Value) -> String raise Refused
+
+pub fn render_with_engine(&@spec.TemplateEngine, String, Value) -> String raise Refused
 
 // Errors
 pub(all) suberror Refused {
@@ -31,6 +39,15 @@ pub fn Template::new() -> Self
 pub fn Template::options(Self, TemplateOptions) -> Self
 pub fn Template::parse(Self, String) -> Self raise Refused
 pub fn Template::render(Self, Value) -> String raise Refused
+
+pub struct TemplateLibrary {
+  templates : Map[String, String]
+  options : TemplateOptions
+  funcs : Map[String, (Array[Value]) -> Value raise Refused]
+}
+pub fn TemplateLibrary::new(templates? : Map[String, String], options? : TemplateOptions, funcs? : Map[String, (Array[Value]) -> Value raise Refused]) -> Self
+pub fn TemplateLibrary::register(Self, String, String) -> Unit
+pub impl @spec.TemplateEngine for TemplateLibrary
 
 pub(all) struct TemplateOptions {
   missing_key : MissingKey

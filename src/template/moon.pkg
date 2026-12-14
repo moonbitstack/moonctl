@@ -2,4 +2,5 @@
 // the way goctl's templates are written. It knows nothing about .api specs.
 import {
   "moonbitstack/moonctl/internal/text",
+  "moonbitstack/moonpug/spec" @pug_spec,
 }

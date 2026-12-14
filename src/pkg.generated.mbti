@@ -14,6 +14,7 @@ import {
   "moonbitstack/moonctl/scaffold",
   "moonbitstack/moonctl/style",
   "moonbitstack/moonctl/template",
+  "moonbitstack/moonpug/spec",
 }
 
 // Values
@@ -181,9 +182,13 @@ pub fn proto_reserved_conflicts(@proto.ProtoMessage) -> Array[String]
 
 pub fn render(String, @template.Value) -> String raise @template.Refused
 
+pub fn render_source_with_engine(&@spec.TemplateEngine, StringView, @template.Value) -> String raise @template.Refused
+
 pub fn render_template_dir(@api.Spec, Array[@gen.TemplateFile]) -> Array[(String, String)] raise @template.Refused
 
 pub fn render_template_file(@api.Spec, @gen.TemplateFile) -> (String, String) raise @template.Refused
+
+pub fn render_with_engine(&@spec.TemplateEngine, String, @template.Value) -> String raise @template.Refused
 
 pub fn resolve_import(String, String) -> String
 
@@ -325,6 +330,8 @@ pub using @template {type Template}
 pub using @cli {type TemplateEntry}
 
 pub using @gen {type TemplateFile}
+
+pub using @template {type TemplateLibrary}
 
 pub using @template {type TemplateOptions}
 

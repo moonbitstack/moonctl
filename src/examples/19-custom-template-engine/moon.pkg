@@ -1,0 +1,6 @@
+import {
+  "moonbitstack/moonctl/template",
+  "moonbitstack/moonpug/spec" @pug_spec,
+}
+
+pkgtype(kind: "executable")

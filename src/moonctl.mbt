@@ -6,12 +6,15 @@ pub using @template {
   type FuncFn,
   type MissingKey,
   type Template,
+  type TemplateLibrary,
   type TemplateOptions,
   type Trim,
   type Value,
   default_options,
   parse_option,
   render,
+  render_source_with_engine,
+  render_with_engine,
 }
 
 ///|
