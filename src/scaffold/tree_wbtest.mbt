@@ -627,7 +627,7 @@ test "a streaming route opens an event stream, and the logic sends the events" {
   assert_eq(contains(logic, "send : async (@types.Tick) -> Unit"), true)
   assert_eq(contains(logic, ") -> Unit {"), true)
   // the event travels as the JSON of its own type
-  assert_eq(contains(handler, "ToJson::to_json(event).stringify()"), true)
+  assert_eq(contains(handler, "@json.dumps(ToJson::to_json(event))"), true)
 }
 
 ///|

@@ -18,6 +18,7 @@ pub let pins : Map[String, String] = {
   "moonbitstack/moonorm": "0.12.4",
   "moonbitstack/moondb": "0.4.1",
   "moonbitstack/moonbase": "0.5.3",
+  "moonbitstack/moonjson": "0.5.3",
   "moonbitstack/moonhttp": "0.16.3",
   "moonbitlang/async": "0.22.11",
 }

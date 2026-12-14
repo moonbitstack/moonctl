@@ -51,6 +51,9 @@ jobs:
           mkdir -p docs/engine
           cp _build/js/release/build/examples/browser/browser.js docs/engine/browser.js
 
+      - name: check API reference is up to date
+        run: python3 scripts/gen_api_reference.py --check
+
       - name: upload the site
         uses: actions/upload-pages-artifact@v5
         with:

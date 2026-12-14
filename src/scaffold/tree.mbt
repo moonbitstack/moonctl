@@ -108,11 +108,17 @@ pub fn generate_tree(
   // to name itself: a package cannot import what only a dependency's dependency
   // brought in.
   let streams = spec.routes.any(r => r.stream)
+  let stream_typed = spec.routes.any(r => {
+    r.stream && r.resp != "" && declares(spec, r.resp)
+  })
   let deps = [
     "moonbitstack/moonapi", "moonbitstack/moonasgi", "moonbitstack/mooncat",
   ]
   if streams {
     deps.push("moonbitstack/moonhttp")
+  }
+  if stream_typed {
+    deps.push("moonbitstack/moonjson")
   }
   let out = base_tree(
     mod_,
@@ -166,6 +172,9 @@ pub fn generate_tree(
     }
     if streams_in(spec, st, "") {
       routes_imports.push(("moonbitstack/moonhttp/sse", "sse"))
+    }
+    if stream_types_in(spec, st, "") {
+      routes_imports.push(("moonbitstack/moonjson/json", "json"))
     }
   }
   for d in group_dirs {
@@ -224,6 +233,7 @@ pub fn generate_tree(
           responds_in(spec, st, d),
           binds_in(spec, st, d),
           streams_in(spec, st, d),
+          stream_types_in(spec, st, d),
         ),
       ),
       regen: Once,
@@ -354,6 +364,7 @@ fn group_handler_imports(
   responds : Bool,
   binds : Bool,
   streams : Bool,
+  stream_typed : Bool,
 ) -> Array[(String, String)] {
   let out : Array[(String, String)] = [api]
   // A streaming handler answers a `Stream`, not a `Response`, so a package of
@@ -369,6 +380,9 @@ fn group_handler_imports(
   // A streaming handler frames its events, which is `moonhttp/sse`'s job.
   if streams {
     out.push(("moonbitstack/moonhttp/sse", "sse"))
+  }
+  if stream_typed {
+    out.push(("moonbitstack/moonjson/json", "json"))
   }
   out
 }
@@ -481,7 +495,7 @@ fn stream_handler_src(
   let send = if event == "" {
     "@sse.Event::of(" + @text.quote("TODO: " + r.handler) + ")"
   } else {
-    "@sse.Event::of(ToJson::to_json(event).stringify())"
+    "@sse.Event::of(@json.dumps(ToJson::to_json(event)))"
   }
   "///|\n/// `" +
   r.verb +
