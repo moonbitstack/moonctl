@@ -6,78 +6,28 @@
 // first, in the order they were declared.
 
 ///|
-/// Whether `c` separates path segments. A spec path can arrive from a Windows
-/// shell, so both spellings count.
-fn is_sep(c : UInt16) -> Bool {
-  c == '/' || c == '\\'
-}
-
-///|
-/// The directory `p` lives in, without its trailing separator; "" when `p` names a
-/// file in the current directory.
-fn dir_of(p : String) -> String {
-  let mut cut = -1
-  for i = 0; i < p.length(); i = i + 1 {
-    if is_sep(p[i]) {
-      cut = i
-    }
-  }
-  if cut < 0 {
-    ""
-  } else {
-    p[0:cut].to_owned()
-  }
-}
-
-///|
-/// Whether `p` names a location by itself rather than relative to something.
-fn is_absolute(p : String) -> Bool {
-  if p.length() == 0 {
-    return false
-  }
-  if is_sep(p[0]) {
-    return true
-  }
-  p.length() >= 2 && p[1] == ':'
-}
-
-///|
-/// `p` with its `.` and `..` segments folded away and `/` as the separator. A `..`
-/// that climbs past the start is kept, since dropping it would quietly change which
-/// file is meant.
-fn normalize(p : String) -> String {
-  let out : Array[String] = []
-  let mut seg = ""
-  let lead = if p.length() > 0 && is_sep(p[0]) { "/" } else { "" }
-  for i = 0; i <= p.length(); i = i + 1 {
-    if i == p.length() || is_sep(p[i]) {
-      if seg == ".." && out.length() > 0 && out[out.length() - 1] != ".." {
-        out.pop() |> ignore
-      } else if seg != "." && seg != "" {
-        out.push(seg)
-      }
-      seg = ""
-    } else {
-      seg = seg + p[i:i + 1].to_owned()
-    }
-  }
-  let mut joined = ""
-  for i = 0; i < out.length(); i = i + 1 {
-    joined = if i == 0 { out[i] } else { joined + "/" + out[i] }
-  }
-  lead + joined
-}
-
-///|
 /// An `import` path resolved against the file that declared it: taken relative to
 /// that file's directory, with `.`/`..` folded away. An already-absolute path is
 /// left where it points.
 pub fn resolve_import(from : String, path : String) -> String {
-  if is_absolute(path) {
-    return normalize(path)
+  let target = @globpath.FsPath::parse(path, flavor=@globpath.Flavor::Windows) catch {
+    _ => return path
   }
-  let dir = dir_of(from)
-  normalize(if dir == "" { path } else { dir + "/" + path })
+  if target.is_abs() {
+    return target.normalize().to_posix_string()
+  }
+  let base = if from == "" {
+    None
+  } else {
+    let parsed = @globpath.FsPath::parse(from, flavor=@globpath.Flavor::Windows) catch {
+      _ => return target.normalize().to_posix_string()
+    }
+    parsed.parent()
+  }
+  match base {
+    Some(dir) => dir.join(target).normalize().to_posix_string()
+    None => target.normalize().to_posix_string()
+  }
 }
 
 ///|

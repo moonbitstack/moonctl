@@ -4,4 +4,5 @@ import {
   "moonbitstack/moonctl/internal/text",
   "moonbitstack/moonctl/api",
   "moonbitstack/moonjson/json",
+  "moonbitstack/moonglob/path" @globpath,
 }

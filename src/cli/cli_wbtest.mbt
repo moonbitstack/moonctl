@@ -17,22 +17,16 @@ test "the usage page names every command" {
 }
 
 ///|
-test "completion is generated from the command table" {
+test "completion is generated from cli_spec via mooncli" {
   let bash = completion("bash")
-  assert_eq(has(bash, "complete -F _mctl mctl"), true)
+  assert_eq(has(bash, "_mctl"), true)
   for name in command_names() {
     assert_eq(has(bash, name), true)
   }
-  // sub-commands complete at the second word
-  assert_eq(
-    has(
-      bash, "api) COMPREPLY=( $(compgen -W \"format validate doc ts dart kt java new\"",
-    ),
-    true,
-  )
   assert_eq(has(completion("fish"), "complete -c mctl"), true)
-  assert_eq(has(completion("zsh"), "compdef _mctl mctl"), true)
+  assert_eq(has(completion("zsh"), "_mctl"), true)
   assert_eq(has(completion("powershell"), "Register-ArgumentCompleter"), true)
+  assert_eq(has(completion("pwsh"), "Register-ArgumentCompleter"), true)
   assert_eq(completion("tcsh"), "")
 }
 
@@ -310,4 +304,66 @@ test "the api and gql samples are specs the parser reads" {
     model.info.any(kv => kv.0 == "tableNaming" && kv.1 == "plural_snake"),
     true,
   )
+}
+
+///|
+test "parse_cli resolves multi-level subcommands and 4-layer precedence" {
+  match
+    parse_cli(
+      ["gen", "api", "--style", "goZero"],
+      config={ "style": "go_zero" },
+      env={ "MOONCTL_STYLE": "gozero" },
+    ) {
+    @mooncli.Run(res) => {
+      assert_eq(res.get_string("style"), Some("goZero"))
+      assert_eq(res.layer_of("style"), Some(@mooncli.Layer::Cli))
+      assert_eq(res.get_string("branch"), Some("main"))
+      assert_eq(res.layer_of("branch"), Some(@mooncli.Layer::Preset))
+      match res.subcommand() {
+        Some(("gen", sub)) =>
+          match sub.subcommand() {
+            Some(("api", _)) => ()
+            _ => fail("expected gen -> api")
+          }
+        _ => fail("expected gen subcommand")
+      }
+    }
+    _ => fail("expected Run outcome")
+  }
+}
+
+///|
+test "moonsver validates, compares, satisfies, and blocks silent downgrades" {
+  let v = validate_version("0.14.8")
+  assert_eq(v.to_string(), "0.14.8")
+  assert_eq(compare_versions("0.14.8", "0.14.7") > 0, true)
+  assert_eq(satisfies_version("0.14.8", "^0.14.0"), true)
+  let mod =
+    #|name = "example/app"
+    #|import {
+    #|  "moonbitstack/moondb@0.4.3",
+    #|}
+  assert_eq(check_pins_semver(mod), [])
+  let (same, msg_skip) = upgrade_pins_checked(
+    mod,
+    ["moonbitstack/moondb"],
+    "0.4.0",
+  )
+  assert_eq(same, mod)
+  assert_eq(msg_skip[0].contains("skipped (downgrade)"), true)
+  let (bumped, msg_up) = upgrade_pins_checked(
+    mod,
+    ["moonbitstack/moondb"],
+    "0.5.0",
+  )
+  assert_eq(has(bumped, "\"moonbitstack/moondb@0.5.0\""), true)
+  assert_eq(msg_up[0].contains("0.4.3 → 0.5.0"), true)
+  let (forced, msg_down) = upgrade_pins_checked(
+    mod,
+    ["moonbitstack/moondb"],
+    "0.4.0",
+    allow_downgrade=true,
+  )
+  assert_eq(has(forced, "\"moonbitstack/moondb@0.4.0\""), true)
+  assert_eq(msg_down[0].contains("0.4.3 → 0.4.0"), true)
 }

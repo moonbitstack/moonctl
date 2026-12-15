@@ -733,9 +733,8 @@ generated file reads bodies with `moonbitstack/moonjson` and needs nothing else.
 
 `mctl model cache` writes the layer in front of a table's CRUD: read-through on
 `find`, invalidate on `write` and on `evict`. The port is generic, so a cache holds
-records rather than the text they serialise to, and an in-memory implementation is
-a `Map` — which is what the generated `memory_cache` is, and what a test drives the
-layer with.
+records rather than the text they serialise to, and the generated `memory_cache`
+delegates to `@moonkart.lru_cache` so a service or test gets bounded LRU eviction out of the box.
 
 A broken cache never fails a request: a failed read is a miss and a failed
 invalidation is swallowed, because a cache that can take a service down is worse

@@ -40,8 +40,20 @@ fn at(dir : String, rest : String) -> String {
   if dir == "" {
     rest
   } else {
-    dir + "/" + rest
+    @globpath.join_path(dir, rest, flavor=@globpath.Flavor::Posix) catch {
+      _ => dir + "/" + rest
+    }
   }
+}
+
+///|
+/// Filter a generated `TreeFile` list using `.gitignore`-style rules via `@moonglob`.
+pub fn filter_tree(
+  files : Array[TreeFile],
+  ignore_rules : StringView,
+) -> Array[TreeFile] raise @glob.Refused {
+  let matcher = @moonglob.IgnoreMatcher::parse(ignore_rules)
+  files.filter(f => matcher.is_ignored(f.path, is_dir=false) == false)
 }
 
 ///|

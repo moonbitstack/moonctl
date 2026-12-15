@@ -9,6 +9,10 @@ import {
   "moonbitstack/moonctl/model",
   "moonbitstack/moonctl/plugin",
   "moonbitstack/moonyaml",
+  "moonbitstack/moonglob",
+  "moonbitstack/moonglob/glob",
+  "moonbitstack/moonglob/path" @globpath,
+  "moonbitstack/moonsver",
 }
 
 import {

@@ -8,6 +8,8 @@
 import {
   "moonbitstack/moonctl/internal/text",
   "moonbitstack/moonjson/json",
+  "moonbitstack/mooncli",
+  "moonbitstack/moonsver",
 }
 
 import {

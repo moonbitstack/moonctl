@@ -12,3 +12,8 @@ test "a rule that fits in a line is written on one, and one that does not is spl
   assert_eq(long.contains("rule(\n  name: \"orm\",\n  command: "), true)
   assert_eq(long.contains(",\n)\n"), true)
 }
+
+///|
+test "all scaffold pins are valid SemVer 2.0 versions" {
+  assert_eq(validate_pins(), [])
+}

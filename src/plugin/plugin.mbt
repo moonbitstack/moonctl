@@ -466,26 +466,23 @@ pub fn safe_path(path : String) -> Bool {
   if p == "" {
     return false
   }
-  // an absolute path: a leading separator, or a drive letter
-  if p[0] == '/' || p[0] == '\\' {
+  let parsed = @globpath.FsPath::parse(p, flavor=@globpath.Flavor::Windows) catch {
+    _ => return false
+  }
+  if parsed.is_abs() || parsed.root() != @globpath.Root::None {
     return false
   }
-  if p.length() > 1 && p[1] == ':' {
-    return false
-  }
-  let mut start = 0
-  for i = 0; i <= p.length(); i = i + 1 {
-    let at_end = i == p.length()
-    let c = if at_end { '/' } else { p[i].to_char().unwrap_or('/') }
-    if c == '/' || c == '\\' || at_end {
-      let seg = p[start:i].to_owned()
-      if seg == ".." {
-        return false
-      }
-      start = i + 1
+  for seg in parsed.segments() {
+    if seg == ".." {
+      return false
     }
   }
-  true
+  try {
+    let _ = @globpath.jail_resolve(".", p, flavor=@globpath.Flavor::Windows)
+    true
+  } catch {
+    _ => false
+  }
 }
 
 ///|

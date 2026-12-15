@@ -7,9 +7,12 @@ import {
   "moonbitstack/moonctl/plugin",
   "moonbitstack/moonctl/proto",
   "moonbitstack/moonctl/style",
+  "moonbitstack/moonglob/glob",
 }
 
 // Values
+pub fn filter_tree(Array[TreeFile], StringView) -> Array[TreeFile] raise @glob.Refused
+
 pub fn generate_gql_tree(@api.Spec, style? : @style.Style, dir? : String) -> Array[TreeFile]
 
 pub fn generate_mcp_from_spec(@api.Spec, style? : @style.Style, dir? : String) -> Array[TreeFile]
@@ -61,6 +64,8 @@ pub fn scaffold_model(String) -> Array[@plugin.GenFile]
 pub fn scaffold_rpc(String) -> Array[@plugin.GenFile]
 
 pub fn tree_plan(Array[TreeFile], (String) -> Bool) -> Array[@plugin.GenFile]
+
+pub fn validate_pins() -> Array[String]
 
 // Errors
 

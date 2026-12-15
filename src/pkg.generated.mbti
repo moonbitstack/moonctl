@@ -3,6 +3,8 @@ package "moonbitstack/moonctl"
 
 import {
   "moonbitlang/core/json",
+  "moonbitstack/mooncli",
+  "moonbitstack/mooncsv",
   "moonbitstack/moonctl/api",
   "moonbitstack/moonctl/cli",
   "moonbitstack/moonctl/client",
@@ -14,7 +16,10 @@ import {
   "moonbitstack/moonctl/scaffold",
   "moonbitstack/moonctl/style",
   "moonbitstack/moonctl/template",
+  "moonbitstack/moonglob/glob",
+  "moonbitstack/moonkart",
   "moonbitstack/moonpug/spec",
+  "moonbitstack/moonsver",
 }
 
 // Values
@@ -24,7 +29,17 @@ pub fn bound_types(@api.Spec) -> Array[(String, Array[@api.Field])]
 
 pub fn bug_report(String, String, Array[(String, String)]) -> String
 
+pub fn[T, E : Error] cache_aside_evict(@moonkart.Cache[String, T], String, () -> Unit raise E) -> Unit raise E
+
+pub fn[T, E : Error] cache_aside_find(@moonkart.Cache[String, T], String, () -> T? raise E) -> T? raise E
+
+pub fn[T, E : Error] cache_aside_write(@moonkart.Cache[String, T], String, T, (T) -> Unit raise E) -> Unit raise E
+
 pub fn cache_file_name(String) -> String
+
+pub fn check_pins_semver(String) -> Array[String]
+
+pub fn cli_spec(version? : String) -> @mooncli.Spec
 
 pub fn client_file(@api.Spec, @client.Lang) -> (String, String)
 
@@ -33,6 +48,10 @@ pub fn client_file_name(@client.Lang, String) -> String
 pub fn command_names() -> Array[String]
 
 pub fn commands() -> Array[@cli.Command]
+
+pub fn compare_versions(String, String) -> Int32 raise @moonsver.Refused
+
+pub fn complete_shell(@mooncli.Shell, version? : String) -> String
 
 pub fn completion(String) -> String
 
@@ -57,6 +76,10 @@ pub fn default_routes(@proto.Proto) -> Array[@proto.GatewayRoute]
 pub fn deps(String, from? : String) -> Array[String]
 
 pub fn env_report(String, Array[(String, String)]) -> String
+
+pub fn export_seed_csv(ArrayView[String], ArrayView[Array[String]], dialect? : @mooncsv.Dialect) -> String raise @mooncsv.Refused
+
+pub fn filter_tree(Array[@scaffold.TreeFile], StringView) -> Array[@scaffold.TreeFile] raise @glob.Refused
 
 pub fn find_template(String) -> @cli.TemplateEntry?
 
@@ -108,6 +131,8 @@ pub fn generate_orm_tree_from_ddl(Array[@model.DdlTable], String, style? : @styl
 
 pub fn generate_rpc_tree(@proto.Proto, style? : @style.Style, dir? : String) -> Array[@scaffold.TreeFile]
 
+pub fn generate_seed_sql(String, StringView, dialect? : @mooncsv.Dialect) -> String raise @mooncsv.Refused
+
 pub fn generate_tree(@api.Spec, style? : @style.Style, dir? : String) -> Array[@scaffold.TreeFile]
 
 pub fn generate_with(@api.Spec, String) -> String raise @template.Refused
@@ -118,9 +143,13 @@ pub fn has_errors(Array[@api.Diagnostic]) -> Bool
 
 pub fn has_method(@proto.Proto, String) -> Bool
 
+pub fn infer_ddl_from_csv(String, StringView, dialect? : @mooncsv.Dialect) -> @model.DdlTable raise @mooncsv.Refused
+
 pub fn is_bundled(@cli.Library) -> Bool
 
 pub fn is_param(String) -> Bool
+
+pub fn[T] kart_cache(cap? : Int64, ttl_ms? : Int64, clock? : () -> Int64) -> @moonkart.Cache[String, T]
 
 pub fn library(home? : String, remote? : String, branch? : String) -> @cli.Library
 
@@ -146,7 +175,11 @@ pub fn parse(String) -> @api.Spec raise @api.Refused
 
 pub fn parse_all(String, Map[String, String], from? : String) -> @api.Spec raise @api.Refused
 
+pub fn parse_cli(ArrayView[String], env? : Map[String, String], config? : Map[String, String], version? : String) -> @mooncli.Outcome raise @mooncli.Refused
+
 pub fn parse_config(String) -> @cli.Config
+
+pub fn parse_csv_seed(StringView, dialect? : @mooncsv.Dialect) -> (Array[String], Array[Array[String]]) raise @mooncsv.Refused
 
 pub fn parse_ddl(String) -> Array[@model.DdlTable]
 
@@ -198,6 +231,8 @@ pub fn route_shape(@proto.GatewayRoute) -> String
 
 pub fn safe_path(String) -> Bool
 
+pub fn satisfies_version(String, String) -> Bool raise @moonsver.Refused
+
 pub fn scaffold_api(String) -> Array[@plugin.GenFile]
 
 pub fn scaffold_docker(String, port? : Int32) -> Array[@plugin.GenFile]
@@ -240,13 +275,19 @@ pub fn tree_plan(Array[@scaffold.TreeFile], (String) -> Bool) -> Array[@plugin.G
 
 pub fn upgrade_pins(String, Array[String], String) -> (String, Array[String])
 
+pub fn upgrade_pins_checked(String, Array[String], String, allow_downgrade? : Bool) -> (String, Array[String]) raise @moonsver.Refused
+
 pub fn usage_text(String) -> String
 
 pub fn validate(@api.Spec) -> Array[@api.Diagnostic]
 
 pub fn validate_files(String, Map[String, String], from? : String) -> Array[@api.Diagnostic]
 
+pub fn validate_pins() -> Array[String]
+
 pub fn validate_source(String) -> Array[@api.Diagnostic]
+
+pub fn validate_version(String) -> @moonsver.Version raise @moonsver.Refused
 
 // Errors
 

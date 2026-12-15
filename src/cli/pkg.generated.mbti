@@ -1,14 +1,27 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "moonbitstack/moonctl/cli"
 
+import {
+  "moonbitstack/mooncli",
+  "moonbitstack/moonsver",
+}
+
 // Values
 pub fn bug_report(String, String, Array[(String, String)]) -> String
 
 pub fn built_binary(String) -> String?
 
+pub fn check_pins_semver(String) -> Array[String]
+
+pub fn cli_spec(version? : String) -> @mooncli.Spec
+
 pub fn command_names() -> Array[String]
 
 pub fn commands() -> Array[Command]
+
+pub fn compare_versions(String, String) -> Int32 raise @moonsver.Refused
+
+pub fn complete_shell(@mooncli.Shell, version? : String) -> String
 
 pub fn completion(String) -> String
 
@@ -44,6 +57,8 @@ pub fn migrate_config(String) -> (String, Array[String])
 
 pub fn mod_pins(String) -> Array[(String, String)]
 
+pub fn parse_cli(ArrayView[String], env? : Map[String, String], config? : Map[String, String], version? : String) -> @mooncli.Outcome raise @mooncli.Refused
+
 pub fn parse_config(String) -> Config
 
 pub fn parse_serve(ArrayView[String]) -> Serve raise
@@ -55,6 +70,8 @@ pub fn pinned_version(String, String) -> String?
 pub let reload_delay : Int32
 
 pub let reload_dirs : Array[String]
+
+pub fn satisfies_version(String, String) -> Bool raise @moonsver.Refused
 
 pub fn subcommands(String) -> Array[String]
 
@@ -72,7 +89,11 @@ pub fn templates_of(String) -> Array[TemplateEntry]
 
 pub fn upgrade_pins(String, Array[String], String) -> (String, Array[String])
 
+pub fn upgrade_pins_checked(String, Array[String], String, allow_downgrade? : Bool) -> (String, Array[String]) raise @moonsver.Refused
+
 pub fn usage_text(String) -> String
+
+pub fn validate_version(String) -> @moonsver.Version raise @moonsver.Refused
 
 // Errors
 

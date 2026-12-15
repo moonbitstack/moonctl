@@ -2,16 +2,26 @@
 package "moonbitstack/moonctl/model"
 
 import {
+  "moonbitstack/mooncsv",
   "moonbitstack/moonctl/api",
   "moonbitstack/moonctl/style",
+  "moonbitstack/moonkart",
 }
 
 // Values
+pub fn[T, E : Error] cache_aside_evict(@moonkart.Cache[String, T], String, () -> Unit raise E) -> Unit raise E
+
+pub fn[T, E : Error] cache_aside_find(@moonkart.Cache[String, T], String, () -> T? raise E) -> T? raise E
+
+pub fn[T, E : Error] cache_aside_write(@moonkart.Cache[String, T], String, T, (T) -> Unit raise E) -> Unit raise E
+
 pub fn cache_file_name(String) -> String
 
 pub fn crud_for(DdlTable, String, nullable_aware? : Bool) -> String
 
 pub fn ddl_fk_of(DdlTable, String) -> DdlForeignKey?
+
+pub fn export_seed_csv(ArrayView[String], ArrayView[Array[String]], dialect? : @mooncsv.Dialect) -> String raise @mooncsv.Refused
 
 pub fn generate_cached(@api.Spec) -> String
 
@@ -27,6 +37,12 @@ pub fn generate_model(@api.Spec, naming? : @style.NamingPolicy) -> String
 
 pub fn generate_mongo(@api.Spec) -> String
 
+pub fn generate_seed_sql(String, StringView, dialect? : @mooncsv.Dialect) -> String raise @mooncsv.Refused
+
+pub fn infer_ddl_from_csv(String, StringView, dialect? : @mooncsv.Dialect) -> DdlTable raise @mooncsv.Refused
+
+pub fn[T] kart_cache(cap? : Int64, ttl_ms? : Int64, clock? : () -> Int64) -> @moonkart.Cache[String, T]
+
 pub fn migrate_file_name(String) -> String
 
 pub fn migration_for(DdlTable, String) -> String
@@ -34,6 +50,8 @@ pub fn migration_for(DdlTable, String) -> String
 pub fn migration_updown(String, String) -> String
 
 pub fn mongo_file_name(String) -> String
+
+pub fn parse_csv_seed(StringView, dialect? : @mooncsv.Dialect) -> (Array[String], Array[Array[String]]) raise @mooncsv.Refused
 
 pub fn parse_ddl(String) -> Array[DdlTable]
 

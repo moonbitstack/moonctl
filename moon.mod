@@ -60,6 +60,11 @@ import {
   "moonbitstack/moonpug@0.3.0",
   "moonbitstack/moondi@0.0.4",
   "moonbitstack/moontest@0.0.4",
+  "moonbitstack/moonglob@0.0.1",
+  "moonbitstack/mooncli@0.0.1",
+  "moonbitstack/moonkart@0.2.3",
+  "moonbitstack/moonsver@0.2.2",
+  "moonbitstack/mooncsv@0.0.1",
 }
 
 source = "src"

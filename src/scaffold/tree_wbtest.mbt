@@ -641,3 +641,14 @@ test "a streaming package imports the event framer, and its module names it" {
     true,
   )
 }
+
+///|
+test "filter_tree applies moonglob ignore rules with negation" {
+  let tree = generate_tree(sample_spec())
+  let filtered = filter_tree(
+    tree, "etc/*.yaml\ninternal/logic/*.mbt\n!internal/logic/moon.pkg\n",
+  )
+  assert_eq(tree_at(filtered, "etc/greet.yaml"), "")
+  assert_eq(tree_at(filtered, "internal/logic/moon.pkg") != "", true)
+  assert_eq(tree_at(filtered, "greet.mbt") != "", true)
+}

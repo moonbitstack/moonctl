@@ -19,12 +19,24 @@ pub let pins : Map[String, String] = {
   "moonbitstack/moondb": "0.4.3",
   "moonbitstack/moonbase": "0.5.3",
   "moonbitstack/moonjson": "0.5.3",
+  "moonbitstack/moonkart": "0.2.3",
   "moonbitstack/moonhttp": "0.16.3",
   "moonbitlang/async": "0.22.11",
 }
 
 ///|
-/// A `moon.mod` for module `name`, importing each of `deps` at its pin.
+/// Validate every pinned version in `pins` against SemVer 2.0 via `@moonsver`.
+pub fn validate_pins() -> Array[String] {
+  let bad : Array[String] = []
+  pins.each((name, ver) => {
+    ignore(@moonsver.Version::parse(ver)) catch {
+      e => bad.push(name + "@" + ver + ": " + e.to_string())
+    }
+  })
+  bad
+}
+
+///|
 fn mod_file(name : String, deps : Array[String]) -> String {
   let out = StringBuilder()
   out.write_string("name = " + @text.quote(name) + "\n\nversion = \"0.1.0\"\n")

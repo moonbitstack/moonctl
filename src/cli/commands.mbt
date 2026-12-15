@@ -203,109 +203,113 @@ fn pad(s : String, n : Int32) -> String {
 }
 
 ///|
-/// A shell completion script for `shell`, or "" for a shell mctl has none for.
-/// Completion is generated from `commands` and `subcommands`, so a new command is
-/// completable the moment it is in the table.
-pub fn completion(shell : String) -> String {
-  let names = command_names().join(" ")
-  let out : Array[String] = []
-  match shell.to_lower() {
-    "bash" => {
-      out.push("# mctl bash completion — eval \"$(mctl completion bash)\"")
-      out.push("_mctl() {")
-      out.push("  local cur prev")
-      out.push("  cur=\"${COMP_WORDS[COMP_CWORD]}\"")
-      out.push("  prev=\"${COMP_WORDS[COMP_CWORD-1]}\"")
-      out.push("  if [ \"$COMP_CWORD\" -eq 1 ]; then")
-      out.push("    COMPREPLY=( $(compgen -W \"" + names + "\" -- \"$cur\") )")
-      out.push("    return 0")
-      out.push("  fi")
-      out.push("  case \"$prev\" in")
-      for c in commands() {
-        let subs = subcommands(c.name)
-        if subs.length() > 0 {
-          out.push(
-            "    " +
-            c.name +
-            ") COMPREPLY=( $(compgen -W \"" +
-            subs.join(" ") +
-            "\" -- \"$cur\") ); return 0 ;;",
-          )
-        }
-      }
-      out.push(
-        "    completion) COMPREPLY=( $(compgen -W \"bash zsh fish powershell\" -- \"$cur\") ); return 0 ;;",
-      )
-      out.push("  esac")
-      out.push("  COMPREPLY=( $(compgen -f -- \"$cur\") )")
-      out.push("}")
-      out.push("complete -F _mctl mctl")
+/// Full `@mooncli.Spec` for `mctl`, derived from `commands()` and `subcommands()`
+/// with global template/output options (`Preset < Config < Env < Cli`).
+pub fn cli_spec(version~ : String = "0.14.8") -> @mooncli.Spec {
+  let subs : Array[@mooncli.Spec] = []
+  for c in commands() {
+    if c.name == "help" {
+      continue
     }
-    "zsh" => {
-      out.push("# mctl zsh completion — eval \"$(mctl completion zsh)\"")
-      out.push("_mctl() {")
-      out.push("  local -a cmds")
-      out.push("  cmds=(" + names + ")")
-      out.push("  if (( CURRENT == 2 )); then")
-      out.push("    compadd -a cmds")
-      out.push("    return")
-      out.push("  fi")
-      out.push("  case $words[2] in")
-      for c in commands() {
-        let subs = subcommands(c.name)
-        if subs.length() > 0 {
-          out.push("    " + c.name + ") compadd " + subs.join(" ") + " ;;")
-        }
-      }
-      out.push("    *) _files ;;")
-      out.push("  esac")
-      out.push("}")
-      out.push("compdef _mctl mctl")
+    let children : Array[@mooncli.Spec] = []
+    for sub in subcommands(c.name) {
+      children.push(@mooncli.Spec::of(sub, about=c.name + " " + sub))
     }
-    "fish" => {
-      out.push("# mctl fish completion — mctl completion fish | source")
-      for c in commands() {
-        out.push(
-          "complete -c mctl -n \"__fish_use_subcommand\" -a \"" +
-          c.name +
-          "\" -d \"" +
-          c.summary +
-          "\"",
-        )
-      }
-      for c in commands() {
-        let subs = subcommands(c.name)
-        for s in subs {
-          out.push(
-            "complete -c mctl -n \"__fish_seen_subcommand_from " +
-            c.name +
-            "\" -a \"" +
-            s +
-            "\"",
-          )
-        }
-      }
-    }
-    "powershell" | "pwsh" => {
-      out.push(
-        "# mctl PowerShell completion — mctl completion powershell | Invoke-Expression",
-      )
-      out.push(
-        "Register-ArgumentCompleter -Native -CommandName mctl -ScriptBlock {",
-      )
-      out.push("    param($wordToComplete, $commandAst, $cursorPosition)")
-      out.push("    $commands = @('" + command_names().join("','") + "')")
-      out.push(
-        "    $commands | Where-Object { $_ -like \"$wordToComplete*\" } |",
-      )
-      out.push("        ForEach-Object {")
-      out.push(
-        "            [System.Management.Automation.CompletionResult]::new($_, $_, 'ParameterValue', $_)",
-      )
-      out.push("        }")
-      out.push("}")
-    }
-    _ => ()
+    subs.push(@mooncli.Spec::of(c.name, about=c.summary, subcommands=children))
   }
-  @text.join_lines(out)
+  @mooncli.Spec::of(
+    "mctl",
+    version~,
+    about="a spec-driven generator for MoonBit services (<- goctl)",
+    flags=[
+      @mooncli.FlagSpec::of(
+        "flat",
+        long="flat",
+        about="write one <file>.mbt instead of a project tree",
+        global=true,
+      ),
+      @mooncli.FlagSpec::of(
+        "write",
+        long="write",
+        about="rewrite the input file in place (api format)",
+        global=true,
+      ),
+    ],
+    options=[
+      @mooncli.OptSpec::of(
+        "home",
+        long="home",
+        about="use this template home instead of the bundled library",
+        env="MOONCTL_HOME",
+        config_key="home",
+        global=true,
+      ),
+      @mooncli.OptSpec::of(
+        "remote",
+        long="remote",
+        about="read the template library from this git remote",
+        env="MOONCTL_REMOTE",
+        config_key="remote",
+        global=true,
+      ),
+      @mooncli.OptSpec::of(
+        "branch",
+        long="branch",
+        about="the branch of --remote to read (default: main)",
+        env="MOONCTL_BRANCH",
+        config_key="branch",
+        default_val="main",
+        global=true,
+      ),
+      @mooncli.OptSpec::of(
+        "style",
+        long="style",
+        about="how generated names are spelled: gozero, goZero, go_zero",
+        env="MOONCTL_STYLE",
+        config_key="style",
+        default_val="gozero",
+        global=true,
+      ),
+      @mooncli.OptSpec::of(
+        "dir",
+        long="dir",
+        about="write the tree under <path> instead of here",
+        global=true,
+      ),
+    ],
+    subcommands=subs,
+  )
+}
+
+///|
+/// Parse `mctl` arguments via `@mooncli` with 4-layer precedence.
+pub fn parse_cli(
+  args : ArrayView[String],
+  env~ : Map[String, String] = {},
+  config~ : Map[String, String] = {},
+  version~ : String = "0.14.8",
+) -> @mooncli.Outcome raise @mooncli.Refused {
+  cli_spec(version~).parse(args, env~, config~)
+}
+
+///|
+/// Render shell completion via `@mooncli.complete`.
+pub fn complete_shell(
+  shell : @mooncli.Shell,
+  version~ : String = "0.14.8",
+) -> String {
+  @mooncli.complete(cli_spec(version~), shell)
+}
+
+///|
+/// A shell completion script for `shell`, or "" for a shell mctl has none for.
+/// Generated from `cli_spec()` via `@mooncli.complete`.
+pub fn completion(shell : String) -> String {
+  match shell.to_lower() {
+    "bash" => complete_shell(@mooncli.Shell::Bash)
+    "zsh" => complete_shell(@mooncli.Shell::Zsh)
+    "fish" => complete_shell(@mooncli.Shell::Fish)
+    "powershell" | "pwsh" => complete_shell(@mooncli.Shell::Pwsh)
+    _ => ""
+  }
 }

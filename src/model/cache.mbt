@@ -33,11 +33,56 @@ fn cache_prelude() -> String {
   "\n" +
   "///|\n/// A cache of `T` by key: three calls, which every store — Redis, Memcached, a\n/// `Map` — reduces to. `get` answers `None` for a key that is not there, and a\n/// `raise` only when the cache itself is broken.\npub(all) struct Cache[T] {\n  get : (String) -> T? raise CacheError\n  set : (String, T) -> Unit raise CacheError\n  del : (String) -> Unit raise CacheError\n}\n" +
   "\n" +
-  "///|\n/// An in-memory cache: what a test drives the layer with, and what a single-process\n/// service may use as it is.\npub fn[T] memory_cache() -> Cache[T] {\n  let store : Map[String, T] = Map([])\n  {\n    get: key => store.get(key),\n    set: (key, value) => {\n      store[key] = value\n    },\n    del: key => {\n      ignore(store.remove(key))\n    },\n  }\n}\n\n"
+  "///|\n/// An in-memory LRU cache backed by `@moonkart.lru_cache`.\npub fn[T] memory_cache(cap? : Int64 = 1024L) -> Cache[T] {\n  let store : @moonkart.Cache[String, T] = @moonkart.lru_cache(cap~)\n  {\n    get: key => store.get(key),\n    set: (key, value) => {\n      store.set(key, value)\n    },\n    del: key => {\n      ignore(store.invalidate(key))\n    },\n  }\n}\n\n"
 }
 
 ///|
-/// The key type of a table: its key field's type, without the `?` an optional field
+/// Create a bounded `@moonkart` LRU cache with optional TTL expiry and clock.
+pub fn[T] kart_cache(
+  cap~ : Int64 = 1024L,
+  ttl_ms? : Int64,
+  clock? : () -> Int64,
+) -> @moonkart.Cache[String, T] {
+  match ttl_ms {
+    Some(ms) => @moonkart.lru_cache(cap~, clock?, expiry=@moonkart.ttl(ms))
+    None => @moonkart.lru_cache(cap~, clock?)
+  }
+}
+
+///|
+/// Read-through lookup backed by `@moonkart.Cache::try_get_with`.
+pub fn[T, E : Error] cache_aside_find(
+  cache : @moonkart.Cache[String, T],
+  key : String,
+  load : () -> T? raise E,
+) -> T? raise E {
+  cache.try_get_with(key, _ => load())
+}
+
+///|
+/// Write-through + invalidation backed by `@moonkart.Cache::invalidate`.
+pub fn[T, E : Error] cache_aside_write(
+  cache : @moonkart.Cache[String, T],
+  key : String,
+  value : T,
+  save : (T) -> Unit raise E,
+) -> Unit raise E {
+  save(value)
+  ignore(cache.invalidate(key))
+}
+
+///|
+/// Delete-through + invalidation backed by `@moonkart.Cache::invalidate`.
+pub fn[T, E : Error] cache_aside_evict(
+  cache : @moonkart.Cache[String, T],
+  key : String,
+  remove : () -> Unit raise E,
+) -> Unit raise E {
+  remove()
+  ignore(cache.invalidate(key))
+}
+
+///|
 /// carries — a key a cache is looked up by is never absent.
 fn cache_key_type(f : @api.Field) -> String {
   let t = @text.trim(f.type_)

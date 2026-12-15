@@ -114,3 +114,77 @@ pub fn upgrade_pins(
   }
   (text, changes)
 }
+
+///|
+/// Parse and validate a SemVer 2.0 string via `@moonsver`.
+pub fn validate_version(
+  version : String,
+) -> @moonsver.Version raise @moonsver.Refused {
+  @moonsver.Version::parse(version)
+}
+
+///|
+/// Compare two SemVer strings via `@moonsver` (`< 0`, `0`, `> 0`).
+pub fn compare_versions(
+  a : String,
+  b : String,
+) -> Int32 raise @moonsver.Refused {
+  @moonsver.Version::parse(a).compare(@moonsver.Version::parse(b))
+}
+
+///|
+/// Check whether `version` satisfies a SemVer `range` via `@moonsver`.
+pub fn satisfies_version(
+  version : String,
+  range : String,
+) -> Bool raise @moonsver.Refused {
+  @moonsver.satisfies(version, range)
+}
+
+///|
+/// Return diagnostic messages for any invalid SemVer pin in `mod`.
+pub fn check_pins_semver(mod : String) -> Array[String] {
+  let bad : Array[String] = []
+  for pair in mod_pins(mod) {
+    ignore(@moonsver.Version::parse(pair.1)) catch {
+      e => bad.push(pair.0 + "@" + pair.1 + ": " + e.to_string())
+    }
+  }
+  bad
+}
+
+///|
+/// SemVer-validated `upgrade_pins`: validates `version` and refuses silent
+/// downgrades unless `allow_downgrade` is `true`.
+pub fn upgrade_pins_checked(
+  mod : String,
+  modules : Array[String],
+  version : String,
+  allow_downgrade~ : Bool = false,
+) -> (String, Array[String]) raise @moonsver.Refused {
+  let target = @moonsver.Version::parse(version)
+  let changes : Array[String] = []
+  let mut text = mod
+  for m in modules {
+    match pinned_version(text, m) {
+      None => changes.push(m + " is not pinned, left alone")
+      Some(was) => {
+        let current = @moonsver.Version::parse(was)
+        if !allow_downgrade && target < current {
+          changes.push(
+            m + " " + was + " -> " + version + " skipped (downgrade)",
+          )
+          continue
+        }
+        match pin_module(text, m, version) {
+          (next, Some(change)) => {
+            text = next
+            changes.push(change)
+          }
+          (_, None) => ()
+        }
+      }
+    }
+  }
+  (text, changes)
+}
