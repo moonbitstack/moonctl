@@ -1,0 +1,7 @@
+import {
+  "moonbitstack/moonctl",
+  "moonbitstack/mooncli",
+  "moonbitstack/moonkart",
+}
+
+pkgtype(kind: "executable")

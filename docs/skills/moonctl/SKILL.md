@@ -139,3 +139,5 @@ assert_eq(rendered is Err(_), true)
 ## Formal invariants & testing
 
 `moonbitstack/moonctl/laws` verifies scaffold port clamping (`clamp_service_port`), dependency tier ordering (`is_valid_tier_order`), and port allocation monotonicity (`next_port`) with `moon prove src/laws`. Scaffolded projects integrate `@moondi` and `@moontest` out of the box.
+
+Additional library utilities: `cli_spec`/`parse_cli`/`complete_shell` (`@mooncli`), `kart_cache`/`cache_aside_find`/`cache_aside_write`/`cache_aside_evict` (`@moonkart`), `validate_version`/`upgrade_pins_checked`/`validate_pins` (`@moonsver`), `parse_csv_seed`/`generate_seed_sql`/`infer_ddl_from_csv` (`@mooncsv`), and `filter_tree` (`@moonglob`).

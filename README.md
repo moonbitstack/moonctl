@@ -877,6 +877,28 @@ changing a public signature.
 
 `moonctl` targets OpenAPI 3.0.3 / 3.1.0, JSON Schema Draft 2020-12, SQLite/PostgreSQL DDL, GraphQL SDL, and cross-target verification (`wasm`, `wasm-gc`, `js`, `native`) with `moontest`.
 
+## CLI, Caching, Semver, CSV Seeds, and Tree Filtering
+
+Beyond spec-to-code generation, `@moonctl` exposes:
+
+- **CLI & completions (`@mooncli`)**: `cli_spec`, `parse_cli`, and `complete_shell`
+- **Cache-aside (`@moonkart`)**: `kart_cache`, `cache_aside_find`, `cache_aside_write`, and `cache_aside_evict`
+- **Semver & pins (`@moonsver`)**: `validate_version`, `upgrade_pins_checked`, and `validate_pins`
+- **CSV seed & DDL (`@mooncsv`)**: `parse_csv_seed`, `generate_seed_sql`, and `infer_ddl_from_csv`
+- **Tree filtering (`@moonglob`)**: `filter_tree`
+
+```moonbit
+let spec = @moonctl.parse("service greet {\n  get /ping ping\n}\n")
+let kept = @moonctl.filter_tree(@moonctl.generate_tree(spec), "etc/*.yaml\n")
+assert_eq(kept.length() > 0, true)
+
+let ddl = @moonctl.infer_ddl_from_csv("users", "id,name\n1,Alice\n")
+assert_eq(ddl.columns.length(), 2)
+assert_eq(@moonctl.generate_seed_sql("users", "id,name\n1,Alice\n").contains("INSERT INTO users"), true)
+```
+
+See [`src/examples/20-wave8-integrations`](src/examples/20-wave8-integrations/) for a runnable walkthrough of all five surfaces.
+
 ## License
 
 Apache-2.0.

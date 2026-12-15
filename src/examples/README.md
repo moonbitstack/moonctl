@@ -31,6 +31,7 @@ moon run examples/00-greet
 | 16 | [`gateway`](16-gateway/) | `.proto` → an HTTP gateway: default routes, a route mapping, and the status codes | `default_routes`, `parse_route_map`, `generate_gateway` |
 | 17 | [`cache`](17-cache/) | Cache-aside CRUD: read-through `find`, invalidating `write`, `evict`, over a generic cache port | `generate_cached`, `cache_file_name` |
 | 18 | [`events`](18-events/) | One streaming route, four answers: an SSE handler, a GraphQL subscription, `text/event-stream` in the document, and a model whose table and columns are the spec's own | `Route::stream`, `generate`, `generate_gql`, `generate_doc`, `generate_model` |
+| 20 | [`wave8-integrations`](20-wave8-integrations/) | CLI spec/completions, `kart_cache` + `cache_aside_*`, semver pins, CSV seed/DDL inference, and `filter_tree` | `cli_spec`, `parse_cli`, `complete_shell`, `kart_cache`, `cache_aside_*`, `validate_version`, `upgrade_pins_checked`, `validate_pins`, `parse_csv_seed`, `generate_seed_sql`, `infer_ddl_from_csv`, `filter_tree` |
 
 `browser/` is not one of them: it is the playground's engine, the library built to
 JavaScript for the site, so the page on the website runs the generator itself. It
