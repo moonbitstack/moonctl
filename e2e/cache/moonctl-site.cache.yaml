@@ -1,0 +1,31 @@
+midsceneVersion: 1.17.7
+cacheId: moonctl-site
+caches:
+  - type: plan
+    prompt: Click the "Playground" navigation link
+    yamlWorkflow: |
+      tasks:
+        - name: Click the "Playground" navigation link
+          flow:
+            - aiTap: ''
+              locate: the "Playground" navigation link in the top navigation bar
+  - type: locate
+    prompt: the "Playground" navigation link in the top navigation bar
+    cache:
+      xpaths:
+        - /html/body/header[1]/div[1]/nav[1]/a[normalize-space()="Playground"]
+  - type: locate
+    prompt: the "OpenAPI" output tab
+    cache:
+      xpaths:
+        - /html/body/main[1]/div[1]/section[1]/div[2]/div[1]/div[1]/button[normalize-space()="OpenAPI"]
+  - type: locate
+    prompt: the "Findings" output tab
+    cache:
+      xpaths:
+        - /html/body/main[1]/div[1]/section[1]/div[2]/div[1]/div[1]/button[normalize-space()="Findings"]
+  - type: locate
+    prompt: the "Broken" sample button
+    cache:
+      xpaths:
+        - /html/body/main[1]/div[1]/section[1]/div[1]/div[1]/button[normalize-space()="Broken"]
