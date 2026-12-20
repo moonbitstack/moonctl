@@ -1,0 +1,18 @@
+// The `mctl` command-line driver: `mctl gen api <file.api>` reads a spec, runs
+// the moonctl parse+generate pipeline, and writes the scaffold next to it. File
+// IO rides moonbitlang/async, so this executable is native-only; the library
+// itself stays dependency-free and all-backend.
+import {
+  "moonbitstack/moonctl",
+  "moonbitstack/moonctl/cli",
+  "moonbitstack/moonctl/reflect",
+  "moonbitstack/moonctl/internal/text",
+  "moonbitstack/moonsqlite" @sqlite,
+  "moonbitstack/moonpostgres" @pg,
+  "moonbitlang/core/env",
+  "moonbitlang/async",
+  "moonbitlang/async/fs",
+  "moonbitlang/async/process",
+}
+
+supported_targets = "+native"

@@ -1,0 +1,8 @@
+// Thin native executable wrapper for the `moonctl` command.
+import {
+  "moonbitstack/moonctl/internal/driver",
+}
+
+supported_targets = "+native"
+
+pkgtype(kind: "executable")
