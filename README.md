@@ -1,6 +1,6 @@
 <div align="center">
 
-# moonctl <sub>(`mctl`)</sub>
+# moonctl <sub>(`moonctl` · `mctl` · `mct`)</sub>
 
 **A spec-driven code generator for MoonBit — `← goctl`.**
 

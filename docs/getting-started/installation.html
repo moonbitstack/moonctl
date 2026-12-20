@@ -126,8 +126,8 @@ let tree = @moonctl.generate_tree(spec)  // the layered project, file by file</p
         imports it. A server, a build script, a browser page and a test can all call it.
       </p>
 
-      <h2 id="command">The mctl command <a class="anchor" href="#command">#</a></h2>
-      <p>Build it from the repository:</p>
+      <h2 id="command">The moonctl, mctl and mct commands <a class="anchor" href="#command">#</a></h2>
+      <p>Build them from the repository:</p>
       <div class="term">
         <div class="term-bar"><span class="dots"><i></i><i></i><i></i></span>terminal</div>
 <pre><span class="p">$</span> git clone https://github.com/moonbitstack/moonctl
@@ -135,8 +135,9 @@ let tree = @moonctl.generate_tree(spec)  // the layered project, file by file</p
 <span class="p">$</span> moon build --target native --release</pre>
       </div>
       <p>
-        The binary lands in <code>_build/native/release/build/cmd/mctl/</code> as
-        <code>mctl</code> — <code>mctl.exe</code> on Windows. Put that directory on your
+        Three identical native entry points land under <code>_build/native/release/build/cmd/</code>:
+        <code>cmd/moonctl/moonctl</code>, <code>cmd/mctl/mctl</code>, and <code>cmd/mct/mct</code>
+        (with <code>.exe</code> on Windows). Put the preferred directory on your
         <code>PATH</code>:
       </p>
       <div class="term">

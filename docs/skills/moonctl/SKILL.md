@@ -6,7 +6,7 @@ description: "Generate a MoonBit service project, data model, GraphQL schema, ty
 # moonctl
 
 `moonbitstack/moonctl` turns a spec into code and hands it back as text: the
-library never touches the disk. The `mctl` binary is the same logic plus the
+library never touches the disk. The `moonctl`, `mctl` and `mct` binaries (`src/cmd/{moonctl,mctl,mct}`) wrap the same logic plus the
 reading and the writing, so a shell script wants `mctl gen …` and a build step
 wants the library.
 
