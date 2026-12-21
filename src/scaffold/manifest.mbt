@@ -14,7 +14,7 @@ pub let pins : Map[String, String] = {
   "moonbitstack/mooncat": "0.21.9",
   "moonbitstack/moonmcp": "0.2.9",
   "moonbitstack/moongql": "0.12.5",
-  "moonbitstack/moonrpc": "0.22.10",
+  "moonbitstack/moonrpc": "0.23.0",
   "moonbitstack/moonorm": "0.12.6",
   "moonbitstack/moondb": "0.4.4",
   "moonbitstack/moonbase": "0.5.3",

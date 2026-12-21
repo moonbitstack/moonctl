@@ -290,7 +290,7 @@ fn emit_decode(e : Emit, m : ProtoMessage, enums : Array[String]) -> Unit {
     m.name +
     "::decode(bytes : Bytes) -> " +
     m.name +
-    " raise @moonrpc.PbError {",
+    " raise @moonrpc.Refused {",
   )
   e.line("let r = @moonrpc.PbReader::new(bytes)")
   for f in m.fields {
