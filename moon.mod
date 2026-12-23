@@ -1,6 +1,6 @@
 name = "moonbitstack/moonctl"
 
-version = "0.14.13"
+version = "0.15.0"
 
 readme = "README.md"
 
@@ -30,7 +30,8 @@ keywords = [
   "microservice",
   "moonapi",
   "moonzero",
-  "moonbit",
+  "fastapi-cli",
+  "cargo-generate",
   "sse",
   "event-stream",
   "gateway",
@@ -42,7 +43,6 @@ keywords = [
   "foreign-key",
   "migration",
   "naming",
-  "scaffold",
   "moonorm",
   "moongql",
   "moonmcp",
@@ -54,9 +54,9 @@ import {
   "moonbitlang/async@0.22.11",
   "moonbitstack/moonjson@0.5.5",
   "moonbitstack/moonyaml@0.2.4",
-  "moonbitstack/moondb@0.4.6",
-  "moonbitstack/moonsqlite@0.4.7",
-  "moonbitstack/moonpostgres@0.7.7",
+  "moonbitstack/moondb@0.5.0",
+  "moonbitstack/moonsqlite@0.5.0",
+  "moonbitstack/moonpostgres@0.8.0",
   "moonbitstack/moonpug@0.4.3",
   "moonbitstack/moondi@0.1.1",
   "moonbitstack/moontest@0.1.3",

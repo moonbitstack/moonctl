@@ -8,6 +8,8 @@ pub fn is_valid_tier_order(Int32, Int32) -> Bool
 
 pub fn next_port(Int32) -> Int32
 
+pub fn valid_port_preserved(Int32) -> Int32
+
 // Errors
 
 // Types and methods

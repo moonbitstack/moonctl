@@ -31,3 +31,19 @@ pub fn next_port(
 } {
   port + 1
 }
+
+///|
+pub fn valid_port_preserved(
+  port : Int32,
+) -> Int32 where {
+  proof_require: port >= 1024 && port <= 65535,
+  proof_ensure: r => r == port,
+} {
+  if port < 1024 {
+    1024
+  } else if port > 65535 {
+    65535
+  } else {
+    port
+  }
+}
