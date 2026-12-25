@@ -215,7 +215,7 @@ fn emit_encode(e : Emit, m : ProtoMessage, enums : Array[String]) -> Unit {
   e.open(
     "pub fn " + m.name + "::encode(" + this + " : " + m.name + ") -> Bytes {",
   )
-  e.line("let w = @moonrpc.PbWriter::new()")
+  e.line("let w = @wire.Writer::new()")
   for f in m.fields {
     let v = "self." + f.name
     let wire = wire_of(f.proto, enums)
@@ -237,7 +237,7 @@ fn emit_encode(e : Emit, m : ProtoMessage, enums : Array[String]) -> Unit {
         match raw_stmt(wire, "x", "packed") {
           Some(stmt) => {
             e.open("if " + v + ".length() > 0 {")
-            e.line("let packed = @moonrpc.PbWriter::new()")
+            e.line("let packed = @wire.Writer::new()")
             e.open("for x in " + v + " {")
             e.line(stmt)
             e.close("}")
@@ -252,7 +252,7 @@ fn emit_encode(e : Emit, m : ProtoMessage, enums : Array[String]) -> Unit {
         }
       MapOf(key~, value~) => {
         e.open("for k, x in " + v + " {")
-        e.line("let entry = @moonrpc.PbWriter::new()")
+        e.line("let entry = @wire.Writer::new()")
         e.line(write_stmt(wire_of(key, enums), 1, "k", "entry"))
         e.line(write_stmt(wire_of(value, enums), 2, "x", "entry"))
         e.line("w.message_(" + f.number.to_string() + ", entry.to_bytes())")
@@ -290,9 +290,9 @@ fn emit_decode(e : Emit, m : ProtoMessage, enums : Array[String]) -> Unit {
     m.name +
     "::decode(bytes : Bytes) -> " +
     m.name +
-    " raise @moonrpc.Refused {",
+    " raise @wire.Refused {",
   )
-  e.line("let r = @moonrpc.PbReader::new(bytes)")
+  e.line("let r = @wire.Reader::new(bytes)")
   for f in m.fields {
     let (binding, init) = match f.label {
       Single => ("let mut ", zero_of(wire_of(f.proto, enums)))
@@ -324,8 +324,8 @@ fn emit_decode(e : Emit, m : ProtoMessage, enums : Array[String]) -> Unit {
       Repeated =>
         if raw_stmt(wire, "x", "w") is Some(_) {
           e.open(n + " =>")
-          e.open("if wt is LengthDelim {")
-          e.line("let packed = @moonrpc.PbReader::new(r.read_len_delim())")
+          e.open("if wt is LengthDelimited {")
+          e.line("let packed = @wire.Reader::new(r.read_len_delim())")
           e.open("while !packed.eof() {")
           e.line(f.name + ".push(" + read_expr(wire, "packed") + ")")
           e.close("}")
@@ -345,7 +345,7 @@ fn emit_decode(e : Emit, m : ProtoMessage, enums : Array[String]) -> Unit {
           _ => zero_of(vw)
         }
         e.open(n + " => {")
-        e.line("let entry = @moonrpc.PbReader::new(r.read_len_delim())")
+        e.line("let entry = @wire.Reader::new(r.read_len_delim())")
         e.line("let mut k = " + zero_of(kw))
         e.line("let mut x = " + vzero)
         e.open("while !entry.eof() {")

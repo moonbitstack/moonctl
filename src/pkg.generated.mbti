@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonctl"
 
 import {
@@ -78,6 +78,8 @@ pub fn deps(String, from? : String) -> Array[String]
 pub fn env_report(String, Array[(String, String)]) -> String
 
 pub fn export_seed_csv(ArrayView[String], ArrayView[Array[String]], dialect? : @mooncsv.Dialect) -> String raise @mooncsv.Refused
+
+pub fn export_templates(category? : String) -> Map[String, String]
 
 pub fn filter_tree(Array[@scaffold.TreeFile], StringView) -> Array[@scaffold.TreeFile] raise @glob.Refused
 

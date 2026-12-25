@@ -54,7 +54,7 @@ test "proto3 zero values are skipped, floats by their bits" {
 test "repeated numbers are packed, repeated strings are not" {
   let code = generate_grpc(kit())
   assert_eq(contains(code, "w.bytes_(5, packed.to_bytes())"), true)
-  assert_eq(contains(code, "if wt is LengthDelim {"), true)
+  assert_eq(contains(code, "if wt is LengthDelimited {"), true)
   assert_eq(contains(code, "w.string_(6, x)"), true)
   assert_eq(contains(code, "6 => tags.push(r.read_string())"), true)
 }

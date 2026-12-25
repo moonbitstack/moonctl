@@ -367,3 +367,17 @@ test "moonsver validates, compares, satisfies, and blocks silent downgrades" {
   assert_eq(has(forced, "\"moonbitstack/moondb@0.4.0\""), true)
   assert_eq(msg_down[0].contains("0.4.3 → 0.4.0"), true)
 }
+
+///|
+test "export_templates filters by category and exports all kinds by default" {
+  let all = export_templates()
+  assert_eq(all.contains("api-sample.api"), true)
+  assert_eq(all.contains("rpc-sample.proto"), true)
+  assert_eq(all.contains("gateway-sample.proto"), true)
+  assert_eq(all.contains("gateway-sample.routes"), true)
+  assert_eq(all.contains("crud-sample.sql"), true)
+  let only_rpc = export_templates(category="rpc")
+  assert_eq(only_rpc.length(), 1)
+  assert_eq(only_rpc.contains("rpc-sample.proto"), true)
+  assert_eq(export_templates(category="unknown").length(), 0)
+}

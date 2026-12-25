@@ -73,6 +73,7 @@ pub using @cli {
   config_text,
   default_config,
   env_report,
+  export_templates,
   find_template,
   migrate_config,
   mod_pins,

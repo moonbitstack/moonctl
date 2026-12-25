@@ -406,3 +406,24 @@ pub fn export_sample(kind : String) -> Array[(String, String)]? {
     _ => None
   }
 }
+
+///|
+/// Export starter specification templates keyed by relative filename. When
+/// `category` is omitted, every kind listed by `export_kinds()` is included.
+pub fn export_templates(category? : String) -> Map[String, String] {
+  let out : Map[String, String] = Map([])
+  let kinds = match category {
+    Some(cat) => [cat]
+    None => export_kinds()
+  }
+  for k in kinds {
+    match export_sample(k) {
+      Some(files) =>
+        for entry in files {
+          out[entry.0] = entry.1
+        }
+      None => ()
+    }
+  }
+  out
+}

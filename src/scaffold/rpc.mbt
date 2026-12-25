@@ -254,7 +254,7 @@ fn rpc_tree(
     mod_,
     st,
     dir,
-    deps=["moonbitstack/moonrpc"],
+    deps=["moonbitstack/moonrpc", "moonbitstack/moonproto"],
     imports=[net, (server_pkg, "")],
     main=main_src
       .replace_all(old="%svc", new=mod_)
@@ -263,7 +263,7 @@ fn rpc_tree(
   )
   out.push({
     path: at(dir, "pb/moon.pkg"),
-    content: pkg_file([rpc]),
+    content: pkg_file([rpc, ("moonbitstack/moonproto/wire", "")]),
     regen: Always,
   })
   out.push({
