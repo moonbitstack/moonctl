@@ -10,18 +10,18 @@
 /// wants a later release edits its own `moon.mod`.
 pub let pins : Map[String, String] = {
   "moonbitstack/moonapi": "0.24.0",
-  "moonbitstack/moonasgi": "0.15.1",
-  "moonbitstack/mooncat": "0.24.2",
+  "moonbitstack/moonasgi": "0.15.2",
+  "moonbitstack/mooncat": "0.24.3",
   "moonbitstack/moonmcp": "0.3.2",
   "moonbitstack/moongql": "0.14.0",
   "moonbitstack/moonrpc": "0.25.1",
-  "moonbitstack/moonproto": "0.4.2",
-  "moonbitstack/moonorm": "0.15.0",
-  "moonbitstack/moondb": "0.5.1",
+  "moonbitstack/moonproto": "0.4.3",
+  "moonbitstack/moonorm": "0.15.1",
+  "moonbitstack/moondb": "0.5.2",
   "moonbitstack/moonbase": "0.7.0",
-  "moonbitstack/moonjson": "0.6.0",
-  "moonbitstack/moonkart": "0.3.0",
-  "moonbitstack/moonhttp": "0.18.0",
+  "moonbitstack/moonjson": "0.6.1",
+  "moonbitstack/moonkart": "0.3.1",
+  "moonbitstack/moonhttp": "0.18.1",
   "moonbitlang/async": "0.22.11",
 }
 
