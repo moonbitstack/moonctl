@@ -11,9 +11,15 @@ pub fn generate_doc(@api.Spec, version? : DocVersion, title? : String, api_versi
 
 pub fn generate_markdown(@api.Spec, title? : String) -> String
 
+pub fn import_openapi(String) -> String raise @api.Refused
+
 pub fn markdown_file_name(String) -> String
 
 pub fn openapi_document(@api.Spec, version? : DocVersion, title? : String, api_version? : String) -> @json.Json
+
+pub fn parse_openapi(@json.Json) -> @api.Spec raise @api.Refused
+
+pub fn spec_to_api(@api.Spec) -> String
 
 pub fn swagger_ui_stub(spec_url? : String, title? : String) -> String
 

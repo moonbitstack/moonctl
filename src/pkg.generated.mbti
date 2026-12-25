@@ -145,6 +145,8 @@ pub fn has_errors(Array[@api.Diagnostic]) -> Bool
 
 pub fn has_method(@proto.Proto, String) -> Bool
 
+pub fn import_openapi(String) -> String raise @api.Refused
+
 pub fn infer_ddl_from_csv(String, StringView, dialect? : @mooncsv.Dialect) -> @model.DdlTable raise @mooncsv.Refused
 
 pub fn is_bundled(@cli.Library) -> Bool
@@ -190,6 +192,8 @@ pub fn parse_dsn(String) -> @model.DataSource raise @model.Refused
 pub fn parse_gen_files(@json.Json) -> Array[@plugin.GenFile]
 
 pub fn parse_lenient(String) -> @api.Spec
+
+pub fn parse_openapi(@json.Json) -> @api.Spec raise @api.Refused
 
 pub fn parse_option(String) -> @template.TemplateOptions raise @template.Refused
 
@@ -250,6 +254,8 @@ pub fn scaffold_model(String) -> Array[@plugin.GenFile]
 pub fn scaffold_rpc(String) -> Array[@plugin.GenFile]
 
 pub fn spec_from_json(@json.Json) -> @api.Spec
+
+pub fn spec_to_api(@api.Spec) -> String
 
 pub fn spec_to_json(@api.Spec) -> @json.Json
 

@@ -137,8 +137,11 @@ pub using @doc {
   type DocVersion,
   generate_doc,
   generate_markdown,
+  import_openapi,
   markdown_file_name,
   openapi_document,
+  parse_openapi,
+  spec_to_api,
   swagger_ui_stub,
 }
 

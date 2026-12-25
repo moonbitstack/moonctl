@@ -91,6 +91,7 @@ fn collapse(code : String) -> String {
     let c = code[i]
     if in_str == false && in_tag == false && @text.is_ws(c) {
       pending = true
+      path_param = false
       i = i + 1
       continue
     }

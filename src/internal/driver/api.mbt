@@ -107,6 +107,29 @@ fn dir_of(input : String) -> String {
 }
 
 ///|
+/// `mctl api from-openapi <file>` — reverse-import an OpenAPI 3.0/3.1 or
+/// Swagger 2.0 JSON/YAML document into a `.api` spec file beside the input.
+async fn api_from_openapi(input : String) -> Unit {
+  try {
+    let raw = @fs.read_file(input).text()
+    let api_text = @moonctl.import_openapi(raw)
+    let out = if @text.ends_with(input, ".json") {
+      replace_ext(input, ".json", ".api")
+    } else if @text.ends_with(input, ".yaml") {
+      replace_ext(input, ".yaml", ".api")
+    } else if @text.ends_with(input, ".yml") {
+      replace_ext(input, ".yml", ".api")
+    } else {
+      input + ".api"
+    }
+    @fs.write_file(out, api_text, create_mode=CreateOrTruncate)
+    println("mctl: imported " + out + " from " + input)
+  } catch {
+    e => println("mctl: cannot import OpenAPI " + input + ": " + e.to_string())
+  }
+}
+
+///|
 /// `mctl api ts|dart|kt|java <file>` — the typed client of one language, written
 /// beside the spec: `<stem>_client.<ext>`, and `GreetClient.java` for Java, which
 /// requires the file to be named after its public class.

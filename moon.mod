@@ -1,6 +1,6 @@
 name = "moonbitstack/moonctl"
 
-version = "0.16.1"
+version = "0.17.0"
 
 readme = "README.md"
 

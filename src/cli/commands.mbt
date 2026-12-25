@@ -28,8 +28,8 @@ pub fn commands() -> Array[Command] {
     },
     {
       name: "api",
-      usage: "mctl api <format|validate|doc|ts|dart|kt|java> <file.api>",
-      summary: "work on a .api spec itself: format it, check it, document it, or generate a client",
+      usage: "mctl api <format|validate|doc|from-openapi|ts|dart|kt|java> <file>",
+      summary: "work on a .api spec itself: format it, check it, document it, import OpenAPI, or generate a client",
     },
     {
       name: "model",
@@ -116,7 +116,11 @@ pub fn command_names() -> Array[String] {
 pub fn subcommands(name : String) -> Array[String] {
   match name {
     "gen" => ["api", "rpc", "model", "crud", "doc", "gql", "mcp", "agent"]
-    "api" => ["format", "validate", "doc", "ts", "dart", "kt", "java", "new"]
+    "api" =>
+      [
+        "format", "validate", "doc", "from-openapi", "ts", "dart", "kt", "java",
+        "new",
+      ]
     "model" => ["new", "datasource", "mysql", "pg", "mongo", "cache"]
     "rpc" => ["new"]
     "gql" => ["new"]
@@ -205,7 +209,7 @@ fn pad(s : String, n : Int32) -> String {
 ///|
 /// Full `@mooncli.Spec` for `mctl`, derived from `commands()` and `subcommands()`
 /// with global template/output options (`Preset < Config < Env < Cli`).
-pub fn cli_spec(version~ : String = "0.16.1") -> @mooncli.Spec {
+pub fn cli_spec(version~ : String = "0.17.0") -> @mooncli.Spec {
   let subs : Array[@mooncli.Spec] = []
   for c in commands() {
     if c.name == "help" {
@@ -287,7 +291,7 @@ pub fn parse_cli(
   args : ArrayView[String],
   env~ : Map[String, String] = {},
   config~ : Map[String, String] = {},
-  version~ : String = "0.16.1",
+  version~ : String = "0.17.0",
 ) -> @mooncli.Outcome raise @mooncli.Refused {
   cli_spec(version~).parse(args, env~, config~)
 }
@@ -296,7 +300,7 @@ pub fn parse_cli(
 /// Render shell completion via `@mooncli.complete`.
 pub fn complete_shell(
   shell : @mooncli.Shell,
-  version~ : String = "0.16.1",
+  version~ : String = "0.17.0",
 ) -> String {
   @mooncli.complete(cli_spec(version~), shell)
 }

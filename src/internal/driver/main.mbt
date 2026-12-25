@@ -826,6 +826,8 @@ pub async fn run_cli() -> Unit {
     api_validate(args[2])
   } else if n >= 3 && args[0] == "api" && args[1] == "doc" {
     api_doc(args[2])
+  } else if n >= 3 && args[0] == "api" && args[1] == "from-openapi" {
+    api_from_openapi(args[2])
   } else if n >= 3 && args[0] == "api" && args[1] == "ts" {
     api_client(args[2], @moonctl.Lang::TypeScript)
   } else if n >= 3 && args[0] == "api" && args[1] == "dart" {

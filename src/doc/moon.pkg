@@ -1,7 +1,9 @@
-// OpenAPI and Swagger documents from a spec (goctl's docgen).
+// OpenAPI and Swagger documents from a spec (goctl's docgen), plus reverse
+// OpenAPI/Swagger import back to a `.api` spec.
 import {
   "moonbitstack/moonctl/internal/text",
   "moonbitstack/moonctl/api",
   "moonbitstack/moonctl/gen",
   "moonbitstack/moonjson/json",
+  "moonbitstack/moonyaml",
 }
