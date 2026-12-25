@@ -124,14 +124,17 @@ test("black-box user explores moonctl site, live .api generator playground, and 
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow).toBeLessThanOrEqual(2);
 
-  // Black-box CLI user check: verify all three exposed binary names report live version 0.15.0
+  // Black-box CLI user check: verify all three exposed binary names report live version from moon.mod
+  const modText = fs.readFileSync(path.join(ROOT, "moon.mod"), "utf-8");
+  const modVer = modText.match(/version\s*=\s*"([^"]+)"/)?.[1];
+  expect(modVer).toBeTruthy();
   const targetArgs = process.env.LOCAL_TARGET_DIR ? ["--target-dir", process.env.LOCAL_TARGET_DIR] : [];
   for (const bin of ["moonctl", "mctl", "mct"]) {
     const help = execFileSync("moon", ["run", `src/cmd/${bin}`, "--target", "native", ...targetArgs, "--", "help"], {
       cwd: ROOT,
       encoding: "utf-8",
     });
-    expect(help).toContain("mctl 0.15.0");
+    expect(help).toContain(`mctl ${modVer}`);
   }
 
   expect(errors).toEqual([]);
