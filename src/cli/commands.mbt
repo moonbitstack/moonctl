@@ -209,7 +209,7 @@ fn pad(s : String, n : Int32) -> String {
 ///|
 /// Full `@mooncli.Spec` for `mctl`, derived from `commands()` and `subcommands()`
 /// with global template/output options (`Preset < Config < Env < Cli`).
-pub fn cli_spec(version~ : String = "0.17.0") -> @mooncli.Spec {
+pub fn cli_spec(version~ : String = "0.17.1") -> @mooncli.Spec {
   let subs : Array[@mooncli.Spec] = []
   for c in commands() {
     if c.name == "help" {
@@ -291,7 +291,7 @@ pub fn parse_cli(
   args : ArrayView[String],
   env~ : Map[String, String] = {},
   config~ : Map[String, String] = {},
-  version~ : String = "0.17.0",
+  version~ : String = "0.17.1",
 ) -> @mooncli.Outcome raise @mooncli.Refused {
   cli_spec(version~).parse(args, env~, config~)
 }
@@ -300,7 +300,7 @@ pub fn parse_cli(
 /// Render shell completion via `@mooncli.complete`.
 pub fn complete_shell(
   shell : @mooncli.Shell,
-  version~ : String = "0.17.0",
+  version~ : String = "0.17.1",
 ) -> String {
   @mooncli.complete(cli_spec(version~), shell)
 }

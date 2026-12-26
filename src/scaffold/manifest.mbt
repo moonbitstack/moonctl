@@ -9,19 +9,19 @@
 /// builds, so a generated project is promised to compile with them. A project that
 /// wants a later release edits its own `moon.mod`.
 pub let pins : Map[String, String] = {
-  "moonbitstack/moonapi": "0.25.0",
-  "moonbitstack/moonasgi": "0.15.2",
-  "moonbitstack/mooncat": "0.24.3",
-  "moonbitstack/moonmcp": "0.3.3",
-  "moonbitstack/moongql": "0.15.0",
-  "moonbitstack/moonrpc": "0.26.0",
-  "moonbitstack/moonproto": "0.4.3",
-  "moonbitstack/moonorm": "0.16.0",
-  "moonbitstack/moondb": "0.5.2",
-  "moonbitstack/moonbase": "0.7.0",
-  "moonbitstack/moonjson": "0.6.1",
-  "moonbitstack/moonkart": "0.3.1",
-  "moonbitstack/moonhttp": "0.18.1",
+  "moonbitstack/moonapi": "0.25.1",
+  "moonbitstack/moonasgi": "0.15.4",
+  "moonbitstack/mooncat": "0.24.4",
+  "moonbitstack/moonmcp": "0.3.4",
+  "moonbitstack/moongql": "0.15.1",
+  "moonbitstack/moonrpc": "0.26.1",
+  "moonbitstack/moonproto": "0.4.4",
+  "moonbitstack/moonorm": "0.16.1",
+  "moonbitstack/moondb": "0.5.3",
+  "moonbitstack/moonbase": "0.8.0",
+  "moonbitstack/moonjson": "0.7.0",
+  "moonbitstack/moonkart": "0.4.1",
+  "moonbitstack/moonhttp": "0.19.1",
   "moonbitlang/async": "0.22.11",
 }
 
