@@ -1,0 +1,72 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonctl/sqlc"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonctl/model",
+}
+
+// Values
+pub fn compile_sql(String, String) -> String raise SqlcError
+
+pub fn emit_queries(Array[CompiledQuery]) -> String
+
+pub fn extract_params(String) -> Array[String]
+
+pub fn infer_query(Catalog, SqlQuery) -> CompiledQuery raise SqlcError
+
+pub fn parse_queries(String) -> Array[SqlQuery] raise SqlcError
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror SqlcError {
+  InvalidHeader(line~ : Int32, msg~ : String)
+  UnknownTable(query~ : String, table~ : String)
+  UnknownColumn(query~ : String, table~ : String, column~ : String)
+  ParamMismatch(query~ : String, msg~ : String)
+}
+
+// Types and methods
+pub(all) struct Catalog {
+  tables : Map[String, @model.DdlTable]
+}
+pub fn Catalog::column(Self, String, String) -> @model.DdlColumn?
+pub fn Catalog::from_ddl(String) -> Self
+pub fn Catalog::from_tables(Array[@model.DdlTable]) -> Self
+pub fn Catalog::table(Self, String) -> @model.DdlTable?
+
+#derive(Eq, @debug.Debug)
+pub(all) struct CompiledQuery {
+  query : SqlQuery
+  table : String
+  columns : Array[TypedColumn]
+  param_types : Array[String]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum QueryKind {
+  One
+  Many
+  Exec
+  ExecRows
+  CopyFrom
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SqlQuery {
+  name : String
+  kind : QueryKind
+  sql : String
+  params : Array[String]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct TypedColumn {
+  name : String
+  mbt_type : String
+  nullable : Bool
+}
+
+// Type aliases
+
+// Traits

@@ -161,3 +161,78 @@ pub fn render_source_with_engine(
     e => raise ExecError(e.to_string())
   }
 }
+
+///|
+/// A parsed, reusable template — moonctl's `text/template` equivalent. Build it
+/// with `Template::new`, register extra functions with `func`, parse a source
+/// with `parse`, then `render` it against a `Value` any number of times. The
+/// parsed node tree stays private, captured inside `renderer`.
+pub struct Template {
+  mut renderer : (Value) -> String raise Refused
+  funcs : Map[String, FuncFn]
+  mut options : TemplateOptions
+}
+
+///|
+/// A fresh template preloaded with the default function library. Rendering before
+/// `parse` yields the empty string.
+pub fn Template::new() -> Template {
+  { renderer: _data => "", funcs: default_funcs(), options: default_options, }
+}
+
+///|
+/// Set the behaviour switches — a missing key's fate, and how much whitespace an
+/// action takes — returning `self` for chaining. Set them before `parse`: the
+/// trimming happens while the source is being read.
+pub fn Template::options(self : Template, opts : TemplateOptions) -> Template {
+  self.options = opts
+  self
+}
+
+///|
+/// Register (or override) a pipeline function, returning `self` for chaining —
+/// the analogue of Go's `Template.Funcs`. Register before `parse`.
+pub fn Template::func(self : Template, name : String, f : FuncFn) -> Template {
+  self.funcs[name] = f
+  self
+}
+
+///|
+/// Parse `source` into this template's node tree, returning `self` for chaining.
+/// Raises `ParseError` on a syntax error (unclosed action, dangling `{{end}}`, …).
+pub fn Template::parse(
+  self : Template,
+  source : String,
+) -> Template raise Refused {
+  let opts = self.options
+  let parser : Parser = { pieces: scan_with(source, opts.trim), pos: 0, }
+  let (nodes, term) = parser.parse_list()
+  if term != "" {
+    raise ParseError(
+      "unexpected {{" + term + "}} with no matching block opener",
+    )
+  }
+  let funcs = self.funcs
+  self.renderer = data => {
+    let env : Env = { root: data, funcs, missing_key: opts.missing_key, }
+    let sb = StringBuilder()
+    render_nodes(env, nodes, data, Map([]), sb)
+    sb.to_string()
+  }
+  self
+}
+
+///|
+/// Render the template against `data`, producing the output string. Raises
+/// `ExecError` on an execution fault (undefined variable/function, bad range
+/// target, …).
+pub fn Template::render(self : Template, data : Value) -> String raise Refused {
+  (self.renderer)(data)
+}
+
+///|
+/// Parse and render `source` against `data` in one call, with the default
+/// function library.
+pub fn render(source : String, data : Value) -> String raise Refused {
+  Template::new().parse(source).render(data)
+}

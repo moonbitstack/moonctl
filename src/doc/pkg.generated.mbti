@@ -7,6 +7,10 @@ import {
 }
 
 // Values
+pub fn compose_schema_type(@json.Json) -> String
+
+pub fn extract_security_schemes(@json.Json) -> Array[(String, String)]
+
 pub fn generate_doc(@api.Spec, version? : DocVersion, title? : String, api_version? : String) -> String
 
 pub fn generate_markdown(@api.Spec, title? : String) -> String
@@ -18,6 +22,8 @@ pub fn markdown_file_name(String) -> String
 pub fn openapi_document(@api.Spec, version? : DocVersion, title? : String, api_version? : String) -> @json.Json
 
 pub fn parse_openapi(@json.Json) -> @api.Spec raise @api.Refused
+
+pub fn resolve_ref_safe(String, Map[String, @json.Json], Array[String]) -> @json.Json?
 
 pub fn spec_to_api(@api.Spec) -> String
 

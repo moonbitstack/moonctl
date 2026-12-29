@@ -1,0 +1,44 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonctl/deploy"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn emit_compose(ComposeOptions) -> String
+
+pub fn emit_dockerfile(String, port? : Int32, base_image? : String) -> String
+
+pub fn emit_kube(KubeOptions) -> String
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct ComposeOptions {
+  service : String
+  port : Int32
+  with_postgres : Bool
+  with_redis : Bool
+  with_otel : Bool
+}
+pub fn ComposeOptions::default(String, port? : Int32) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct KubeOptions {
+  name : String
+  image : String
+  port : Int32
+  replicas : Int32
+  min_replicas : Int32
+  max_replicas : Int32
+  live_path : String
+  ready_path : String
+  metrics_path : String
+}
+pub fn KubeOptions::default(String, String, port? : Int32) -> Self
+
+// Type aliases
+
+// Traits

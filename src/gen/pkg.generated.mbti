@@ -2,15 +2,20 @@
 package "moonbitstack/moonctl/gen"
 
 import {
+  "moonbitlang/core/debug",
   "moonbitlang/core/json",
   "moonbitstack/moonctl/api",
   "moonbitstack/moonctl/template",
 }
 
 // Values
+pub fn append_missing_stubs(String, Array[String]) -> String
+
 pub fn binders_parse_text(@api.Spec) -> Bool
 
 pub fn bound_types(@api.Spec) -> Array[(String, Array[@api.Field])]
+
+pub fn gap_path(String) -> String
 
 pub fn generate(@api.Spec, template? : String) -> String raise @template.Refused
 
@@ -20,7 +25,13 @@ pub fn generate_with(@api.Spec, String) -> String raise @template.Refused
 
 pub fn group_note(@api.Group) -> String
 
+pub fn is_generated_path(String) -> Bool
+
+pub fn missing_stub_names(Array[String], String) -> Array[String]
+
 pub fn number_json(String) -> @json.Json
+
+pub fn plan_gap(GapMode, Bool, Array[String], String) -> GapAction
 
 pub fn render_binder(String, Array[@api.Field]) -> String
 
@@ -39,6 +50,19 @@ pub fn spec_to_value(@api.Spec) -> @template.Value
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum GapAction {
+  Write
+  Skip
+  PatchStubs(Array[String])
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum GapMode {
+  Always
+  Once
+}
+
 pub(all) struct TemplateFile {
   path : String
   text : String

@@ -10,6 +10,8 @@ pub fn is_digit(UInt16) -> Bool
 
 pub fn is_ws(UInt16) -> Bool
 
+pub fn join(Array[String], String) -> String
+
 pub fn join_lines(Array[String]) -> String
 
 pub fn lower_first(String) -> String

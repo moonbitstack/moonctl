@@ -14,6 +14,10 @@ import {
   "moonbitstack/moonctl/client",
   "moonbitstack/moonctl/cli",
   "moonbitstack/moonctl/scaffold",
+  "moonbitstack/moonctl/sqlc",
+  "moonbitstack/moonctl/migrate",
+  "moonbitstack/moonctl/deploy",
+  "moonbitstack/moonctl/hub",
 }
 
 import {

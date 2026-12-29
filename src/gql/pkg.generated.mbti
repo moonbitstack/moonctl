@@ -2,15 +2,62 @@
 package "moonbitstack/moonctl/gql"
 
 import {
+  "moonbitlang/core/debug",
   "moonbitstack/moonctl/api",
 }
 
 // Values
 pub fn generate_gql(@api.Spec) -> String
 
+pub fn parse_sdl(String) -> SdlSchema raise SdlError
+
+pub fn sdl_to_spec(SdlSchema, service? : String) -> @api.Spec
+
 // Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror SdlError {
+  Syntax(line~ : Int32, msg~ : String)
+}
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct SdlArg {
+  name : String
+  type_ : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SdlDef {
+  kind : SdlKind
+  name : String
+  implements : Array[String]
+  fields : Array[SdlField]
+  values : Array[String]
+  description : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SdlField {
+  name : String
+  args : Array[SdlArg]
+  type_ : String
+  description : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum SdlKind {
+  Type
+  Input
+  Interface
+  Enum
+  Union
+  Scalar
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SdlSchema {
+  defs : Array[SdlDef]
+}
 
 // Type aliases
 

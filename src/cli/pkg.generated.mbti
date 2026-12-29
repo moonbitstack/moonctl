@@ -2,7 +2,9 @@
 package "moonbitstack/moonctl/cli"
 
 import {
+  "moonbitlang/core/debug",
   "moonbitstack/mooncli",
+  "moonbitstack/moonknob",
   "moonbitstack/moonsver",
 }
 
@@ -73,6 +75,9 @@ pub let reload_delay : Int32
 
 pub let reload_dirs : Array[String]
 
+#callsite(autofill(loc))
+pub fn resolve_knobs(preset? : CliKnobs, file? : KnobPatch, file_path? : String, env? : KnobPatch, flags? : KnobPatch, loc~ : SourceLoc) -> (CliKnobs, @moonknob.Provenance)
+
 pub fn satisfies_version(String, String) -> Bool raise @moonsver.Refused
 
 pub fn subcommands(String) -> Array[String]
@@ -100,6 +105,17 @@ pub fn validate_version(String) -> @moonsver.Version raise @moonsver.Refused
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct CliKnobs {
+  style : String
+  dir : String
+  port : Int32
+  check : Bool
+  allow_destructive : Bool
+  template : String
+}
+pub fn CliKnobs::default() -> Self
+
 pub(all) struct Command {
   name : String
   usage : String
@@ -114,6 +130,17 @@ pub(all) struct Config {
   style : String
   templates : Array[String]
 }
+
+#derive(Eq, @debug.Debug)
+pub(all) struct KnobPatch {
+  style : String?
+  dir : String?
+  port : Int32?
+  check : Bool?
+  allow_destructive : Bool?
+  template : String?
+}
+pub fn KnobPatch::empty() -> Self
 
 pub(all) struct Library {
   home : String

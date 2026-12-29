@@ -8,21 +8,29 @@ import {
   "moonbitstack/moonctl/api",
   "moonbitstack/moonctl/cli",
   "moonbitstack/moonctl/client",
+  "moonbitstack/moonctl/deploy",
   "moonbitstack/moonctl/doc",
   "moonbitstack/moonctl/gen",
+  "moonbitstack/moonctl/gql",
+  "moonbitstack/moonctl/hub",
+  "moonbitstack/moonctl/migrate",
   "moonbitstack/moonctl/model",
   "moonbitstack/moonctl/plugin",
   "moonbitstack/moonctl/proto",
   "moonbitstack/moonctl/scaffold",
+  "moonbitstack/moonctl/sqlc",
   "moonbitstack/moonctl/style",
   "moonbitstack/moonctl/template",
   "moonbitstack/moonglob/glob",
   "moonbitstack/moonkart",
+  "moonbitstack/moonknob",
   "moonbitstack/moonpug/spec",
   "moonbitstack/moonsver",
 }
 
 // Values
+pub fn append_missing_stubs(String, Array[String]) -> String
+
 pub fn binders_parse_text(@api.Spec) -> Bool
 
 pub fn bound_types(@api.Spec) -> Array[(String, Array[@api.Field])]
@@ -37,7 +45,13 @@ pub fn[T, E : Error] cache_aside_write(@moonkart.Cache[String, T], String, T, (T
 
 pub fn cache_file_name(String) -> String
 
+pub fn check_breaking(@proto.Proto, @proto.Proto) -> Array[@proto.BreakingChange]
+
+pub fn check_hazards(Array[@migrate.SchemaChange]) -> Array[@migrate.Hazard]
+
 pub fn check_pins_semver(String) -> Array[String]
+
+pub fn checksum_sql(String) -> String
 
 pub fn cli_spec(version? : String) -> @mooncli.Spec
 
@@ -51,9 +65,15 @@ pub fn commands() -> Array[@cli.Command]
 
 pub fn compare_versions(String, String) -> Int32 raise @moonsver.Refused
 
+pub fn compile_ir(&@hub.SpecFrontend, &@hub.TargetEmitter, String) -> Array[(String, String)]
+
+pub fn compile_sql(String, String) -> String raise @sqlc.SqlcError
+
 pub fn complete_shell(@mooncli.Shell, version? : String) -> String
 
 pub fn completion(String) -> String
+
+pub fn compose_schema_type(@json.Json) -> String
 
 pub fn config_get(@cli.Config, String) -> String?
 
@@ -75,17 +95,33 @@ pub fn default_routes(@proto.Proto) -> Array[@proto.GatewayRoute]
 
 pub fn deps(String, from? : String) -> Array[String]
 
+pub fn diff_tables(Array[@model.DdlTable], Array[@model.DdlTable]) -> Array[@migrate.SchemaChange]
+
+pub fn emit_compose(@deploy.ComposeOptions) -> String
+
+pub fn emit_dockerfile(String, port? : Int32, base_image? : String) -> String
+
+pub fn emit_kube(@deploy.KubeOptions) -> String
+
+pub fn emit_queries(Array[@sqlc.CompiledQuery]) -> String
+
 pub fn env_report(String, Array[(String, String)]) -> String
 
 pub fn export_seed_csv(ArrayView[String], ArrayView[Array[String]], dialect? : @mooncsv.Dialect) -> String raise @mooncsv.Refused
 
 pub fn export_templates(category? : String) -> Map[String, String]
 
+pub fn extract_params(String) -> Array[String]
+
+pub fn extract_security_schemes(@json.Json) -> Array[(String, String)]
+
 pub fn filter_tree(Array[@scaffold.TreeFile], StringView) -> Array[@scaffold.TreeFile] raise @glob.Refused
 
 pub fn find_template(String) -> @cli.TemplateEntry?
 
 pub fn format(String) -> String
+
+pub fn gap_path(String) -> String
 
 pub fn gateway_file_name(String) -> String
 
@@ -141,6 +177,8 @@ pub fn generate_with(@api.Spec, String) -> String raise @template.Refused
 
 pub fn gql_dropped_fields(@api.Spec) -> Array[String]
 
+pub fn has_blocking_hazards(Array[@migrate.Hazard]) -> Bool
+
 pub fn has_errors(Array[@api.Diagnostic]) -> Bool
 
 pub fn has_method(@proto.Proto, String) -> Bool
@@ -149,7 +187,13 @@ pub fn import_openapi(String) -> String raise @api.Refused
 
 pub fn infer_ddl_from_csv(String, StringView, dialect? : @mooncsv.Dialect) -> @model.DdlTable raise @mooncsv.Refused
 
+pub fn infer_query(@sqlc.Catalog, @sqlc.SqlQuery) -> @sqlc.CompiledQuery raise @sqlc.SqlcError
+
+pub fn ir_from_spec(@api.Spec) -> @hub.ServiceIr
+
 pub fn is_bundled(@cli.Library) -> Bool
+
+pub fn is_generated_path(String) -> Bool
 
 pub fn is_param(String) -> Bool
 
@@ -164,6 +208,8 @@ pub fn mcp_skipped(@api.Spec) -> Array[String]
 pub fn migrate_config(String) -> (String, Array[String])
 
 pub fn migrate_file_name(String) -> String
+
+pub fn missing_stub_names(Array[String], String) -> Array[String]
 
 pub fn mod_pins(String) -> Array[(String, String)]
 
@@ -191,6 +237,8 @@ pub fn parse_dsn(String) -> @model.DataSource raise @model.Refused
 
 pub fn parse_gen_files(@json.Json) -> Array[@plugin.GenFile]
 
+pub fn parse_http_options(String) -> Array[@proto.HttpBinding]
+
 pub fn parse_lenient(String) -> @api.Spec
 
 pub fn parse_openapi(@json.Json) -> @api.Spec raise @api.Refused
@@ -199,13 +247,21 @@ pub fn parse_option(String) -> @template.TemplateOptions raise @template.Refused
 
 pub fn parse_proto(String) -> @proto.Proto
 
+pub fn parse_queries(String) -> Array[@sqlc.SqlQuery] raise @sqlc.SqlcError
+
 pub fn parse_route_map(@proto.Proto, String) -> (Array[@proto.GatewayRoute], Array[String])
+
+pub fn parse_sdl(String) -> @gql.SdlSchema raise @gql.SdlError
 
 pub fn pin_module(String, String, String) -> (String, String?)
 
 pub fn pinned_version(String, String) -> String?
 
 pub let pins : Map[String, String]
+
+pub fn plan_gap(@gen.GapMode, Bool, Array[String], String) -> @gen.GapAction
+
+pub fn plan_migration(String, String, String) -> @migrate.MigrationPlan
 
 pub fn plugin_argv(String) -> (String, Array[String])
 
@@ -231,6 +287,11 @@ pub fn render_with_engine(&@spec.TemplateEngine, String, @template.Value) -> Str
 
 pub fn resolve_import(String, String) -> String
 
+#callsite(autofill(loc))
+pub fn resolve_knobs(preset? : @cli.CliKnobs, file? : @cli.KnobPatch, file_path? : String, env? : @cli.KnobPatch, flags? : @cli.KnobPatch, loc~ : SourceLoc) -> (@cli.CliKnobs, @moonknob.Provenance)
+
+pub fn resolve_ref_safe(String, Map[String, @json.Json], Array[String]) -> @json.Json?
+
 pub fn route_clashes(Array[@proto.GatewayRoute]) -> Array[String]
 
 pub fn route_shape(@proto.GatewayRoute) -> String
@@ -252,6 +313,8 @@ pub fn scaffold_mcp(String) -> Array[@plugin.GenFile]
 pub fn scaffold_model(String) -> Array[@plugin.GenFile]
 
 pub fn scaffold_rpc(String) -> Array[@plugin.GenFile]
+
+pub fn sdl_to_spec(@gql.SdlSchema, service? : String) -> @api.Spec
 
 pub fn spec_from_json(@json.Json) -> @api.Spec
 
@@ -297,14 +360,28 @@ pub fn validate_source(String) -> Array[@api.Diagnostic]
 
 pub fn validate_version(String) -> @moonsver.Version raise @moonsver.Refused
 
+pub fn verify_checksum(String, String) -> Bool
+
 // Errors
 
 // Types and methods
 
 // Type aliases
+pub using @hub {type ApiFrontend}
+
 pub using @api {type Bind}
 
+pub using @proto {type BreakingChange}
+
+pub using @sqlc {type Catalog}
+
+pub using @cli {type CliKnobs}
+
 pub using @cli {type Command}
+
+pub using @sqlc {type CompiledQuery}
+
+pub using @deploy {type ComposeOptions}
 
 pub using @cli {type Config}
 
@@ -322,17 +399,37 @@ pub using @api {type Field}
 
 pub type FuncFn = (Array[@template.Value]) -> @template.Value raise @template.Refused
 
+pub using @gen {type GapAction}
+
+pub using @gen {type GapMode}
+
 pub using @proto {type GatewayRoute}
 
 pub using @plugin {type GenFile}
 
 pub using @api {type Group}
 
+pub using @migrate {type Hazard}
+
+pub using @proto {type HttpBinding}
+
+pub using @hub {type IrField}
+
+pub using @hub {type IrOperation}
+
+pub using @hub {type IrType}
+
+pub using @cli {type KnobPatch}
+
+pub using @deploy {type KubeOptions}
+
 pub using @proto {type Label}
 
 pub using @client {type Lang}
 
 pub using @cli {type Library}
+
+pub using @migrate {type MigrationPlan}
 
 pub using @template {type MissingKey}
 
@@ -358,6 +455,8 @@ pub using @proto {type ProtoOneof}
 
 pub using @proto {type ProtoService}
 
+pub using @sqlc {type QueryKind}
+
 pub using @api {type Range}
 
 pub using @model {type ReflectedColumn}
@@ -368,9 +467,29 @@ pub using @api {type Route}
 
 pub using @proto {type Rpc}
 
+pub using @migrate {type SchemaChange}
+
+pub using @gql {type SdlArg}
+
+pub using @gql {type SdlDef}
+
+pub using @gql {type SdlError}
+
+pub using @gql {type SdlField}
+
+pub using @gql {type SdlKind}
+
+pub using @gql {type SdlSchema}
+
+pub using @hub {type ServiceIr}
+
 pub using @api {type Severity}
 
 pub using @api {type Spec}
+
+pub using @sqlc {type SqlQuery}
+
+pub using @sqlc {type SqlcError}
 
 pub using @style {type Style}
 
@@ -390,6 +509,12 @@ pub using @template {type Trim}
 
 pub using @api {type TypeDef}
 
+pub using @sqlc {type TypedColumn}
+
 pub using @template {type Value}
+
+pub using @hub {trait SpecFrontend}
+
+pub using @hub {trait TargetEmitter}
 
 // Traits

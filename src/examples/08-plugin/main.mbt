@@ -6,7 +6,7 @@
 /// written, and serialises them (`gen_files_to_json`); mctl reads that reply
 /// (`parse_gen_files`) and writes the files to disk. Every stage here uses mctl's
 /// own (de)serialisers, so the whole symmetric contract runs in one process — the
-/// same one `cmd/demo-plugin` speaks over real pipes.
+/// same one `cmd/demo` speaks over real pipes.
 ///
 ///     moon run src/examples/08-plugin
 #coverage.skip

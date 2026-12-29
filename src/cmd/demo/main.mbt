@@ -31,6 +31,6 @@ async fn main {
     ]
     @stdio.stdout.write(@json.dumps(@moonctl.gen_files_to_json(files)))
   } catch {
-    e => @stdio.stderr.write("demo-plugin: " + e.to_string())
+    e => @stdio.stderr.write("demo: " + e.to_string())
   }
 }

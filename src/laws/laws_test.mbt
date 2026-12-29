@@ -10,3 +10,22 @@ test "moonctl formal laws" {
   assert_eq(@laws.valid_port_preserved(8080), 8080)
   assert_eq(@laws.valid_port_preserved(65535), 65535)
 }
+
+///|
+test "moonctl extended formal laws" {
+  assert_eq(@laws.gap_decision_code(false, true), 0)
+  assert_eq(@laws.gap_decision_code(false, false), 1)
+  assert_eq(@laws.gap_decision_code(true, true), 1)
+  assert_false(@laws.safe_path_decision(true, false, false))
+  assert_false(@laws.safe_path_decision(false, true, false))
+  assert_false(@laws.safe_path_decision(false, false, true))
+  assert_true(@laws.safe_path_decision(false, false, false))
+  assert_eq(@laws.sqlc_binding_count(3), 3)
+  assert_true(@laws.is_valid_fk_order(0, 1))
+  assert_false(@laws.is_valid_fk_order(2, 2))
+  assert_eq(@laws.upgrade_minor_monotonic(5, 3), 5)
+  assert_eq(@laws.upgrade_minor_monotonic(5, 9), 9)
+  assert_false(@laws.migration_allowed(true, false))
+  assert_true(@laws.migration_allowed(true, true))
+  assert_true(@laws.migration_allowed(false, false))
+}

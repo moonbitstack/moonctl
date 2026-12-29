@@ -4,9 +4,21 @@ package "moonbitstack/moonctl/laws"
 // Values
 pub fn clamp_service_port(Int32) -> Int32
 
+pub fn gap_decision_code(Bool, Bool) -> Int32
+
+pub fn is_valid_fk_order(Int32, Int32) -> Bool
+
 pub fn is_valid_tier_order(Int32, Int32) -> Bool
 
+pub fn migration_allowed(Bool, Bool) -> Bool
+
 pub fn next_port(Int32) -> Int32
+
+pub fn safe_path_decision(Bool, Bool, Bool) -> Bool
+
+pub fn sqlc_binding_count(Int32) -> Int32
+
+pub fn upgrade_minor_monotonic(Int32, Int32) -> Int32
 
 pub fn valid_port_preserved(Int32) -> Int32
 

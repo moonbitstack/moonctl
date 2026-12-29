@@ -208,3 +208,16 @@ pub fn to_snake(s : String) -> String {
   }
   r.to_lower()
 }
+
+///|
+/// Join `parts` with `sep`.
+pub fn join(parts : Array[String], sep : String) -> String {
+  let mut out = ""
+  for i = 0; i < parts.length(); i = i + 1 {
+    if i > 0 {
+      out = out + sep
+    }
+    out = out + parts[i]
+  }
+  out
+}

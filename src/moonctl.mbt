@@ -226,3 +226,90 @@ pub using @scaffold {
   scaffold_rpc,
   tree_plan,
 }
+
+///|
+pub using @gql {
+  type SdlArg,
+  type SdlDef,
+  type SdlError,
+  type SdlField,
+  type SdlKind,
+  type SdlSchema,
+  parse_sdl,
+  sdl_to_spec,
+}
+
+///|
+pub using @gen {
+  type GapAction,
+  type GapMode,
+  append_missing_stubs,
+  gap_path,
+  is_generated_path,
+  missing_stub_names,
+  plan_gap,
+}
+
+///|
+pub using @proto {
+  type BreakingChange,
+  type HttpBinding,
+  check_breaking,
+  parse_http_options,
+}
+
+///|
+pub using @doc {compose_schema_type, extract_security_schemes, resolve_ref_safe}
+
+///|
+pub using @cli {type CliKnobs, type KnobPatch, resolve_knobs}
+
+///|
+pub using @sqlc {
+  type Catalog,
+  type CompiledQuery,
+  type QueryKind,
+  type SqlQuery,
+  type SqlcError,
+  type TypedColumn,
+  compile_sql,
+  emit_queries,
+  extract_params,
+  infer_query,
+  parse_queries,
+}
+
+///|
+pub using @migrate {
+  type Hazard,
+  type MigrationPlan,
+  type SchemaChange,
+  check_hazards,
+  checksum_sql,
+  diff_tables,
+  has_blocking_hazards,
+  plan_migration,
+  verify_checksum,
+}
+
+///|
+pub using @deploy {
+  type ComposeOptions,
+  type KubeOptions,
+  emit_compose,
+  emit_dockerfile,
+  emit_kube,
+}
+
+///|
+pub using @hub {
+  type ApiFrontend,
+  type IrField,
+  type IrOperation,
+  type IrType,
+  type ServiceIr,
+  compile_ir,
+  ir_from_spec,
+  trait SpecFrontend,
+  trait TargetEmitter,
+}

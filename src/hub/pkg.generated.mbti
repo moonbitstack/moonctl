@@ -1,0 +1,62 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonctl/hub"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonctl/api",
+}
+
+// Values
+pub fn compile_ir(&SpecFrontend, &TargetEmitter, String) -> Array[(String, String)]
+
+pub fn ir_from_spec(@api.Spec) -> ServiceIr
+
+// Errors
+
+// Types and methods
+#derive(Default, Eq, @debug.Debug)
+pub(all) struct ApiFrontend {
+}
+pub impl SpecFrontend for ApiFrontend
+
+#derive(Eq, @debug.Debug)
+pub(all) struct IrField {
+  name : String
+  type_ : String
+  tag : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct IrOperation {
+  name : String
+  verb : String
+  path : String
+  input : String
+  output : String
+  stream : Bool
+  summary : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct IrType {
+  name : String
+  fields : Array[IrField]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ServiceIr {
+  service : String
+  types : Array[IrType]
+  operations : Array[IrOperation]
+}
+
+// Type aliases
+
+// Traits
+pub(open) trait SpecFrontend {
+  fn parse_to_ir(Self, String) -> ServiceIr
+}
+
+pub(open) trait TargetEmitter {
+  fn emit_from_ir(Self, ServiceIr) -> Array[(String, String)]
+}

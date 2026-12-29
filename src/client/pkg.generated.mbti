@@ -20,6 +20,8 @@ pub(all) enum Lang {
   Dart
   Kotlin
   Java
+  MoonBit
+  Python
 }
 pub fn Lang::ext(Self) -> String
 pub fn Lang::label(Self) -> String

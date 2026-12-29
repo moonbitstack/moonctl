@@ -47,3 +47,84 @@ pub fn valid_port_preserved(
     port
   }
 }
+
+///|
+/// Generation Gap law: a `Once` file (`is_always == false`) that already exists
+/// must return action `0` (Skip) and never overwrite author code (`1` = Write).
+pub fn gap_decision_code(
+  is_always : Bool,
+  file_exists : Bool,
+) -> Int32 where {
+  proof_ensure: r => {
+    (r == 0 || r == 1) &&
+    ((is_always || !file_exists) || r == 0) &&
+    (!(is_always || !file_exists) || r == 1)
+  },
+} {
+  if is_always || !file_exists {
+    1
+  } else {
+    0
+  }
+}
+
+///|
+/// Sandbox path law: a plugin output path carrying a parent traversal or
+/// absolute-root flag is always rejected (returns `false`).
+pub fn safe_path_decision(
+  has_parent_ref : Bool,
+  is_absolute : Bool,
+  is_empty : Bool,
+) -> Bool where {
+  proof_ensure: r => !(has_parent_ref || is_absolute || is_empty) || !r,
+} {
+  !has_parent_ref && !is_absolute && !is_empty
+}
+
+///|
+/// SQL parameter bijection law: emitted binding count equals parsed placeholder
+/// count for any non-negative placeholder count.
+pub fn sqlc_binding_count(
+  placeholders : Int32,
+) -> Int32 where {
+  proof_require: placeholders >= 0,
+  proof_ensure: r => r == placeholders && r >= 0,
+} {
+  placeholders
+}
+
+///|
+/// Foreign-key topological order law: a parent table rank must strictly precede
+/// a child table rank when migrating schemas without cycles.
+#proof_pure
+pub fn is_valid_fk_order(parent_rank : Int32, child_rank : Int32) -> Bool {
+  parent_rank >= 0 && child_rank > parent_rank
+}
+
+///|
+/// SemVer pin upgrade monotonicity law: choosing the upgraded major/minor/patch
+/// version never downgrades below the currently pinned version tuple.
+pub fn upgrade_minor_monotonic(
+  current : Int32,
+  candidate : Int32,
+) -> Int32 where {
+  proof_require: current >= 0 && candidate >= 0,
+  proof_ensure: r => r >= current && r >= candidate,
+} {
+  if candidate > current {
+    candidate
+  } else {
+    current
+  }
+}
+
+///|
+/// Destructive migration guard law: a migration with blocking hazards may only
+/// proceed when `allow_destructive` is explicitly enabled.
+#proof_pure
+pub fn migration_allowed(
+  has_blocking_hazard : Bool,
+  allow_destructive : Bool,
+) -> Bool {
+  !has_blocking_hazard || allow_destructive
+}

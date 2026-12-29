@@ -585,7 +585,7 @@ plugin prints the files it wants written — a JSON `{"files": [{"path", "conten
 `plugin_request` (request) and `parse_gen_files` (reply); a plugin written in
 MoonBit reads its input with `plugin_from_json` (or `spec_from_json`, which
 unwraps the envelope for a plugin that wants nothing but the spec) and writes its
-output with `gen_files_to_json`. `cmd/demo-plugin` is a working example that emits
+output with `gen_files_to_json`. `cmd/demo` is a working example that emits
 a route listing.
 
 ```moonbit

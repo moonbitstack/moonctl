@@ -10,6 +10,7 @@ import {
   "moonbitstack/moonjson/json",
   "moonbitstack/mooncli",
   "moonbitstack/moonsver",
+  "moonbitstack/moonknob",
 }
 
 import {

@@ -1,0 +1,51 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonctl/migrate"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonctl/model",
+}
+
+// Values
+pub fn check_hazards(Array[SchemaChange]) -> Array[Hazard]
+
+pub fn checksum_sql(String) -> String
+
+pub fn diff_tables(Array[@model.DdlTable], Array[@model.DdlTable]) -> Array[SchemaChange]
+
+pub fn has_blocking_hazards(Array[Hazard]) -> Bool
+
+pub fn plan_migration(String, String, String) -> MigrationPlan
+
+pub fn verify_checksum(String, String) -> Bool
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct Hazard {
+  severity : String
+  code : String
+  message : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct MigrationPlan {
+  version : String
+  up_sql : String
+  down_sql : String
+  checksum : String
+  hazards : Array[Hazard]
+}
+
+pub(all) enum SchemaChange {
+  CreateTable(@model.DdlTable)
+  DropTable(String)
+  AddColumn(table~ : String, column~ : @model.DdlColumn)
+  DropColumn(table~ : String, column~ : String)
+  AddIndex(table~ : String, index~ : @model.DdlIndex)
+}
+
+// Type aliases
+
+// Traits

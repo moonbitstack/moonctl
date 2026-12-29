@@ -6,6 +6,8 @@ import {
 }
 
 // Values
+pub fn check_breaking(Proto, Proto) -> Array[BreakingChange]
+
 pub fn commas(Array[String]) -> String
 
 pub fn default_routes(Proto) -> Array[GatewayRoute]
@@ -22,6 +24,8 @@ pub fn is_param(String) -> Bool
 
 pub fn param_name(String) -> String
 
+pub fn parse_http_options(String) -> Array[HttpBinding]
+
 pub fn parse_proto(String) -> Proto
 
 pub fn parse_route_map(Proto, String) -> (Array[GatewayRoute], Array[String])
@@ -35,10 +39,23 @@ pub fn route_shape(GatewayRoute) -> String
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct BreakingChange {
+  rule : String
+  message : String
+}
+
 pub(all) struct GatewayRoute {
   verb : String
   path : String
   rpc : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct HttpBinding {
+  verb : String
+  path : String
+  body : String
 }
 
 #derive(Eq, @debug.Debug)
