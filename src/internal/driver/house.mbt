@@ -9,7 +9,7 @@
 ///|
 /// The version this binary reports. `moon.mod` carries the same number; a release
 /// bumps both, and `mctl upgrade` reads the one in `moon.mod`.
-const MCTL_VERSION : String = "0.17.1"
+const MCTL_VERSION : String = "0.18.0"
 
 ///|
 /// Where the configuration file is: `MOONCTL_CONFIG` when it is set, otherwise
