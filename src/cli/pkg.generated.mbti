@@ -13,7 +13,19 @@ pub fn bug_report(String, String, Array[(String, String)]) -> String
 
 pub fn built_binary(String) -> String?
 
+pub fn check_dead_deps(String, Array[String]) -> Array[DoctorFinding]
+
+pub fn check_generated_drift(Map[String, String], Map[String, String]) -> Array[DoctorFinding]
+
+pub fn check_pin_skew(String, Map[String, String]) -> Array[DoctorFinding]
+
 pub fn check_pins_semver(String) -> Array[String]
+
+pub fn check_port_conflicts(Array[(String, Int32)]) -> Array[DoctorFinding]
+
+pub fn check_required_configs(Map[String, String], required_keys? : Array[String]) -> Array[DoctorFinding]
+
+pub fn check_tier_edges(Array[(String, Int32, String, Int32)]) -> Array[DoctorFinding]
 
 pub fn cli_spec(version? : String) -> @mooncli.Spec
 
@@ -49,6 +61,12 @@ pub fn export_templates(category? : String) -> Map[String, String]
 
 pub fn find_template(String) -> TemplateEntry?
 
+pub fn fix_doctor(DoctorInput) -> (DoctorInput, Array[String])
+
+pub fn format_doctor_json(DoctorReport) -> String
+
+pub fn format_doctor_text(DoctorReport) -> String
+
 pub fn is_bundled(Library) -> Bool
 
 pub fn is_skipped(String) -> Bool
@@ -77,6 +95,8 @@ pub let reload_dirs : Array[String]
 
 #callsite(autofill(loc))
 pub fn resolve_knobs(preset? : CliKnobs, file? : KnobPatch, file_path? : String, env? : KnobPatch, flags? : KnobPatch, loc~ : SourceLoc) -> (CliKnobs, @moonknob.Provenance)
+
+pub fn run_doctor(DoctorInput) -> DoctorReport
 
 pub fn satisfies_version(String, String) -> Bool raise @moonsver.Refused
 
@@ -129,6 +149,42 @@ pub(all) struct Config {
   branch : String
   style : String
   templates : Array[String]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct DoctorFinding {
+  code : String
+  severity : DoctorSeverity
+  target : String
+  message : String
+  fixable : Bool
+}
+
+pub(all) struct DoctorInput {
+  moon_mod : String
+  pkg_imports : Array[String]
+  expected_pins : Map[String, String]
+  generated : Map[String, String]
+  expected_generated : Map[String, String]
+  configs : Map[String, String]
+  service_ports : Array[(String, Int32)]
+  tier_edges : Array[(String, Int32, String, Int32)]
+}
+pub fn DoctorInput::empty() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct DoctorReport {
+  ok : Bool
+  findings : Array[DoctorFinding]
+  error_count : Int32
+  warn_count : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum DoctorSeverity {
+  Ok
+  Warn
+  Error
 }
 
 #derive(Eq, @debug.Debug)

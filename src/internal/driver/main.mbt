@@ -181,6 +181,8 @@ pub async fn run_cli() -> Unit {
     cmd_template(tail(args, 1))
   } else if args[0] == "config" {
     cmd_config(tail(args, 1))
+  } else if args[0] == "doctor" {
+    cmd_doctor(tail(args, 1))
   } else if args[0] == "env" {
     cmd_env()
   } else if args[0] == "bug" {

@@ -128,3 +128,58 @@ pub fn migration_allowed(
 ) -> Bool {
   !has_blocking_hazard || allow_destructive
 }
+
+///|
+/// Doctor verdict law: `doctor` passes if and only if error count is zero,
+/// regardless of warning count.
+pub fn doctor_ok_iff_zero_errors(
+  errors : Int32,
+  warns : Int32,
+) -> Bool where {
+  proof_require: errors >= 0 && warns >= 0,
+  proof_ensure: r => r == (errors == 0),
+} {
+  errors == 0
+}
+
+///|
+/// Service port conflict law: two valid ports conflict if and only if they are
+/// equal.
+pub fn port_conflict_detected(
+  port_a : Int32,
+  port_b : Int32,
+) -> Bool where {
+  proof_require: port_a >= 1024 &&
+  port_a <= 65535 &&
+  port_b >= 1024 &&
+  port_b <= 65535,
+  proof_ensure: r => r == (port_a == port_b),
+} {
+  port_a == port_b
+}
+
+///|
+/// Migration checksum gate law: a migration may proceed only when expected and
+/// actual checksum digests match.
+pub fn checksum_gate_allows(
+  expected : Int32,
+  actual : Int32,
+) -> Bool where {
+  proof_require: expected >= 0 && actual >= 0,
+  proof_ensure: r => !r || expected == actual,
+} {
+  expected == actual
+}
+
+///|
+/// Tier dependency law: a consumer at `consumer_tier` may import a provider at
+/// `provider_tier` if and only if `provider_tier <= consumer_tier`.
+pub fn tier_edge_allowed(
+  provider_tier : Int32,
+  consumer_tier : Int32,
+) -> Bool where {
+  proof_require: provider_tier >= 0 && consumer_tier >= 0,
+  proof_ensure: r => r == (provider_tier <= consumer_tier),
+} {
+  provider_tier <= consumer_tier
+}

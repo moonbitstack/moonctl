@@ -265,6 +265,24 @@ pub using @doc {compose_schema_type, extract_security_schemes, resolve_ref_safe}
 pub using @cli {type CliKnobs, type KnobPatch, resolve_knobs}
 
 ///|
+pub using @cli {
+  type DoctorFinding,
+  type DoctorInput,
+  type DoctorReport,
+  type DoctorSeverity,
+  check_dead_deps,
+  check_generated_drift,
+  check_pin_skew,
+  check_port_conflicts,
+  check_required_configs,
+  check_tier_edges,
+  fix_doctor,
+  format_doctor_json,
+  format_doctor_text,
+  run_doctor,
+}
+
+///|
 pub using @sqlc {
   type Catalog,
   type CompiledQuery,

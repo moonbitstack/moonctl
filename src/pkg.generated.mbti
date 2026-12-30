@@ -47,9 +47,21 @@ pub fn cache_file_name(String) -> String
 
 pub fn check_breaking(@proto.Proto, @proto.Proto) -> Array[@proto.BreakingChange]
 
+pub fn check_dead_deps(String, Array[String]) -> Array[@cli.DoctorFinding]
+
+pub fn check_generated_drift(Map[String, String], Map[String, String]) -> Array[@cli.DoctorFinding]
+
 pub fn check_hazards(Array[@migrate.SchemaChange]) -> Array[@migrate.Hazard]
 
+pub fn check_pin_skew(String, Map[String, String]) -> Array[@cli.DoctorFinding]
+
 pub fn check_pins_semver(String) -> Array[String]
+
+pub fn check_port_conflicts(Array[(String, Int32)]) -> Array[@cli.DoctorFinding]
+
+pub fn check_required_configs(Map[String, String], required_keys? : Array[String]) -> Array[@cli.DoctorFinding]
+
+pub fn check_tier_edges(Array[(String, Int32, String, Int32)]) -> Array[@cli.DoctorFinding]
 
 pub fn checksum_sql(String) -> String
 
@@ -119,7 +131,13 @@ pub fn filter_tree(Array[@scaffold.TreeFile], StringView) -> Array[@scaffold.Tre
 
 pub fn find_template(String) -> @cli.TemplateEntry?
 
+pub fn fix_doctor(@cli.DoctorInput) -> (@cli.DoctorInput, Array[String])
+
 pub fn format(String) -> String
+
+pub fn format_doctor_json(@cli.DoctorReport) -> String
+
+pub fn format_doctor_text(@cli.DoctorReport) -> String
 
 pub fn gap_path(String) -> String
 
@@ -296,6 +314,8 @@ pub fn route_clashes(Array[@proto.GatewayRoute]) -> Array[String]
 
 pub fn route_shape(@proto.GatewayRoute) -> String
 
+pub fn run_doctor(@cli.DoctorInput) -> @cli.DoctorReport
+
 pub fn safe_path(String) -> Bool
 
 pub fn satisfies_version(String, String) -> Bool raise @moonsver.Refused
@@ -394,6 +414,14 @@ pub using @model {type DdlTable}
 pub using @api {type Diagnostic}
 
 pub using @doc {type DocVersion}
+
+pub using @cli {type DoctorFinding}
+
+pub using @cli {type DoctorInput}
+
+pub using @cli {type DoctorReport}
+
+pub using @cli {type DoctorSeverity}
 
 pub using @api {type Field}
 

@@ -9,7 +9,7 @@
 ///|
 /// The version this binary reports. `moon.mod` carries the same number; a release
 /// bumps both, and `mctl upgrade` reads the one in `moon.mod`.
-const MCTL_VERSION : String = "0.18.0"
+const MCTL_VERSION : String = "0.18.1"
 
 ///|
 /// Where the configuration file is: `MOONCTL_CONFIG` when it is set, otherwise
@@ -348,6 +348,31 @@ async fn cmd_migrate(input : String) -> Unit {
     println("mctl: generated " + out + " from " + input)
   } catch {
     e => println("mctl: cannot migrate " + input + ": " + e.to_string())
+  }
+}
+
+///|
+/// `mctl doctor [--json]` — inspect `moon.mod` in the current working directory.
+async fn cmd_doctor(args : Array[String]) -> Unit {
+  let as_json = args.contains("--json")
+  let moon_mod = try {
+    if @fs.exists("moon.mod") {
+      @fs.read_file("moon.mod").text()
+    } else {
+      ""
+    }
+  } catch {
+    _ => ""
+  }
+  let input : @moonctl.DoctorInput = {
+    ..@moonctl.DoctorInput::empty(),
+    moon_mod,
+  }
+  let report = @moonctl.run_doctor(input)
+  if as_json {
+    println(@moonctl.format_doctor_json(report))
+  } else {
+    println(@moonctl.format_doctor_text(report))
   }
 }
 

@@ -2,7 +2,11 @@
 package "moonbitstack/moonctl/laws"
 
 // Values
+pub fn checksum_gate_allows(Int32, Int32) -> Bool
+
 pub fn clamp_service_port(Int32) -> Int32
+
+pub fn doctor_ok_iff_zero_errors(Int32, Int32) -> Bool
 
 pub fn gap_decision_code(Bool, Bool) -> Int32
 
@@ -14,9 +18,13 @@ pub fn migration_allowed(Bool, Bool) -> Bool
 
 pub fn next_port(Int32) -> Int32
 
+pub fn port_conflict_detected(Int32, Int32) -> Bool
+
 pub fn safe_path_decision(Bool, Bool, Bool) -> Bool
 
 pub fn sqlc_binding_count(Int32) -> Int32
+
+pub fn tier_edge_allowed(Int32, Int32) -> Bool
 
 pub fn upgrade_minor_monotonic(Int32, Int32) -> Int32
 

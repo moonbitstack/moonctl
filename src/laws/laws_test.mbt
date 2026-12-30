@@ -28,4 +28,12 @@ test "moonctl extended formal laws" {
   assert_false(@laws.migration_allowed(true, false))
   assert_true(@laws.migration_allowed(true, true))
   assert_true(@laws.migration_allowed(false, false))
+  assert_true(@laws.doctor_ok_iff_zero_errors(0, 3))
+  assert_false(@laws.doctor_ok_iff_zero_errors(1, 0))
+  assert_true(@laws.port_conflict_detected(8080, 8080))
+  assert_false(@laws.port_conflict_detected(8080, 8081))
+  assert_true(@laws.checksum_gate_allows(42, 42))
+  assert_false(@laws.checksum_gate_allows(42, 99))
+  assert_true(@laws.tier_edge_allowed(1, 6))
+  assert_false(@laws.tier_edge_allowed(6, 1))
 }
